@@ -285,7 +285,7 @@ One code-reviewer cannot judge every file of a large change at the same depth, s
 
 Invoke one code-reviewer per unit with the governing Design Docs, the unit's `implementationFiles`, the Work Plan path, and the unit's tasks as task scope. A Small flow has one code-reviewer with its active task file as the governing source. security-reviewer reviews the complete change once with the same governing sources; the Small path passes its active task file as `type: task-file`. Mechanical repository checks remain owned by the quality-fixer in each implementation or review-fix task cycle.
 
-Apply Review Resolution to reviewer findings. Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope: route the smallest correction that resolves it, treating the reviewer's suggestion as one candidate implementation.
+Apply Review Resolution to reviewer findings. Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope: route the smallest correction that resolves it.
 
 #### Reruns
 

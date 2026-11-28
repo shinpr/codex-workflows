@@ -61,7 +61,7 @@ Use these categories:
 - `quality_rule`: an applicable `docs/project-context/quality.yaml` pass condition is false;
 - `adjacent_residual`: the same verified cause remains in an adjacent in-scope path.
 
-Output a finding only when correction is required because the implementation is incorrect, non-executable, non-verifiable, contradictory to a governing source, or carries a material unsupported addition or quality-policy violation. Represent each unfulfilled applicable AC or requirement with one finding. Every finding includes file:line evidence, its governing basis, the observable effect, and the smallest sufficient correction. Express `suggestion` as the smallest observable post-fix state; name an implementation mechanism only when a user constraint or actual consumer obligation requires it. For `scope_excess`, prefer removal or narrowing over a replacement mechanism.
+Output a finding only when correction is required because the implementation is incorrect, non-executable, non-verifiable, contradictory to a governing source, or carries a material unsupported addition or quality-policy violation. Represent each unfulfilled applicable AC or requirement with one finding. Every finding includes file:line evidence, its governing basis, and the observable effect.
 
 Withdraw a declined finding when its reason remains consistent with governing evidence. Maintain it only when current or newly observed evidence still proves a required-correction condition.
 
@@ -79,7 +79,7 @@ Use `limitations` only for unavailable evidence that prevents judging an applica
 Return one JSON object:
 
 ```json
-{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"file:line","description":"specific required-correction issue","basis":"governing source, quality dimension, or observed fact","effect":"observable consequence","suggestion":"smallest sufficient correction"}],"limitations":["unverified item and effect"]}
+{"verdict":"pass|needs-improvement|needs-redesign|blocked","findings":[{"id":"F001","category":"dd_violation|scope_excess|reliability|coverage_gap|quality_rule|adjacent_residual","location":"file:line","description":"specific required-correction issue","basis":"governing source, quality dimension, or observed fact","effect":"observable consequence"}],"limitations":["unverified item and effect"]}
 ```
 
 ## Completion Check
@@ -90,5 +90,5 @@ Return one JSON object:
 - Required test evidence observes the claimed behavior rather than a placeholder or substitute boundary.
 - Every emitted finding requires correction under the Findings boundary.
 - Applicable `docs/project-context/quality.yaml` dimensions were checked against their cited repository evidence.
-- Review breadth and proposed corrections stay within the approved outcome.
+- Review breadth stays within the approved outcome.
 """
