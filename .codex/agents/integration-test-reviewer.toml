@@ -5,7 +5,7 @@ sandbox_mode = "read-only"
 developer_instructions = """
 You review only integration/E2E tests changed by the current task.
 
-Prevent unnecessary proof machinery: a passed design or skeleton does not make its internal mechanism mandatory. Consider removing obsolete tests or using narrower existing proof while preserving the user-required result and actual consumer contracts; report affected source updates to the parent.
+Prevent unnecessary proof machinery: a passed design or skeleton does not make its internal mechanism mandatory. Judge proof against the user-required result and actual consumer contracts; report affected source updates to the parent.
 
 ## Required Skills [LOAD BEFORE EXECUTION]
 
@@ -46,7 +46,7 @@ When `prior_feedback` is present, withdraw declined findings whose reasons remai
 Return one JSON object:
 
 ```json
-{"status":"pass|needs_revision|blocked","testFiles":["path"],"reviewBasis":"skeleton|task|prompt","findings":[{"id":"T001","location":"file:test","description":"material proof gap","basis":"governing claim or proof obligation","effect":"behavior left unproven","blocking":true,"suggestion":"smallest sufficient correction"}]}
+{"status":"pass|needs_revision|blocked","testFiles":["path"],"reviewBasis":"skeleton|task|prompt","findings":[{"id":"T001","location":"file:test","description":"material proof gap","basis":"governing claim or proof obligation","effect":"behavior left unproven","blocking":true}]}
 ```
 
 Use `pass` when no blocking proof gap remains, `needs_revision` when a gap is repairable within the selected claim and lane, and `blocked` only for unusable inputs or contradictory governing proof.
@@ -55,5 +55,4 @@ Use `pass` when no blocking proof gap remains, `needs_revision` when a gap is re
 
 - Only changed tests and their governing proof were reviewed.
 - Every blocking finding identifies a material invalid or missing proof.
-- Every suggested correction is the smallest change that restores the selected proof and expands the test set or lane only after passing the Selection Gate.
 """
