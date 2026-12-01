@@ -11,6 +11,11 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 2. [LOAD IF NOT ACTIVE] `documentation-criteria` — scale-selected document path
 3. [LOAD IF NOT ACTIVE] `requirement-convergence` — outcome, exclusion, and rough-cost convergence before design
 4. [LOAD IF NOT ACTIVE] `llm-friendly-context` — cross-agent handoffs and task carrier
+5. [LOAD IF NOT ACTIVE] `coding-rules` — repository implementation rules
+6. [LOAD IF NOT ACTIVE] `testing` — verification and test quality rules
+7. [LOAD IF NOT ACTIVE] `ai-development-guide` — outcome boundary and repair discipline
+8. [LOAD IF NOT ACTIVE] `implementation-approach` — implementation ordering and verification strategy
+9. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
 **Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
 
@@ -58,7 +63,7 @@ For a fullstack task set, apply `subagents-orchestration-guide`'s `references/mo
 
 Apply subagents-orchestration-guide `Post-Implementation Review` to the actual repository changes and governing documents. Use the active Small task file as the governing source when no durable document exists. Resolve required fixes through the normal task cycle.
 
-Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope: route the smallest correction that resolves it.
+Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope.
 
 ### Test Information Communication
 Verify acceptance-test-generator artifact paths and pass them to work-planner.

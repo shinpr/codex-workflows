@@ -4,7 +4,13 @@ Deliver the user-required result with the least justified complexity. Review fin
 
 ## 1. Assess Findings
 
-Before assigning a correction, apply `reviewee-judgment`: first consider no change, removal or narrowing, and reuse. Record the disposition and reason in the existing resolution response. A mechanism-preserving or additive repair must name the required result those smaller responses cannot deliver and why its benefit justifies total cost. Optional capabilities are declined; a user decision is needed only when the required outcome cannot otherwise be achieved within the user's constraints or authority.
+Before assigning a correction, judge each finding with `reviewee-judgment`. Record its disposition and reason in the existing resolution response:
+
+- `apply`: the problem is confirmed, and correcting it is required or its benefit justifies the total cost.
+- `decline`: the evidence does not support the problem, the finding reverses an exclusion or adds an optional capability, or the benefit of a discretionary correction does not justify its total cost.
+- `user decision required`: the required outcome cannot be achieved within the user's constraints or authority.
+
+When evidence needed for this judgment is missing, apply Orchestrator Escalation Resolution.
 
 ## 2. Correct and Recheck
 

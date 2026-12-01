@@ -12,6 +12,7 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 3. `ai-development-guide`
 4. `subagents-orchestration-guide`
 5. `llm-friendly-context`
+6. `reviewee-judgment`
 
 **Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation. Supply exact artifact paths.
 
@@ -63,7 +64,7 @@ Route `*-frontend-task-*` to frontend agents and backend/shared task names to ge
 
 ## 7. Autonomous Task Cycle
 
-**Review reception:** Unnecessary repairs create lasting work. Before assigning a fix, use Review Resolution to judge no change, removal or narrowing, and reuse first; record why any retained or added mechanism is necessary.
+**Review reception:** Use Review Resolution before assigning a fix.
 
 Execute each pending task through the `subagents-orchestration-guide` autonomous task cycle using the filename-routed executor and quality fixer. Pass the exact task file and preserve the canonical Per-Task Change Set. After a successful implementation commit, update the Task File, corresponding Work Plan task and phase, and execution plan locally; keep Task Files and the Work Plan outside the implementation commit.
 
@@ -75,7 +76,7 @@ Apply subagents-orchestration-guide `Requirement Change Detection During Flow` a
 
 Apply `subagents-orchestration-guide` Post-Implementation Review to the actual files changed by completed tasks and their governing documents. Route required fixes through the layer-selected task cycle.
 
-Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope: route the smallest correction that resolves it.
+Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope.
 
 ## 10. Cleanup and Report
 

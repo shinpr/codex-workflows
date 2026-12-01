@@ -31,7 +31,7 @@ Extract user-required outcomes, applicable ACs, explicit constraints, actual con
 Judge every applicable AC or requirement and each material surface in `implementationFiles` against these review boundaries:
 
 - **Outcome and contracts**: the changed code and tests deliver each applicable AC or confirmed requirement at file:line, and changed contracts satisfy the authorized outcome and remaining consumer obligations under coding-rules Contract and Boundary Safety.
-- **Scope economy**: for each material added mechanism or test, identify the required result it serves and whether no change, removal or narrowing, or existing code that already holds the same responsibility, in the repository or elsewhere in this change (coding-rules Repository-Local Choice), would suffice. For a test, judge this by the `testing` Test Selection rules. Evidence and a source citation do not establish adoption; its benefit must justify total lifecycle cost. Report a sufficient reduction even when the Design Doc selected the larger mechanism.
+- **Scope economy**: for each material added mechanism or test, identify the required result it serves and whether no change, removal or narrowing, or existing code that already holds the same responsibility, in the repository or elsewhere in this change (coding-rules Repository-Local Choice), would suffice. For a test, judge this by the `testing` Test Selection rules. Evidence and a source citation do not establish adoption; its benefit must justify total lifecycle cost.
 - **Design and proof**: preserve actual consumer obligations and user constraints. Treat internal boundaries, mechanisms, and their generated tests as revisable; report affected source updates rather than restoring unnecessary code for document consistency. Require proof of the retained outcome and changed boundary. Each changed test is itself a surface: judge the claim it proves and the boundary it proves it at, because tests looked up only as evidence for criteria never reveal a claim proven twice.
 - **Code quality**: apply `ai-development-guide`, `coding-rules`, and `testing` to concrete changed-path correctness, contract safety, repository-local patterns, error behavior, and proof quality.
 - **Repository quality policy**: apply each `docs/project-context/quality.yaml` dimension whose `applies_when` condition matches the change. Its `pass` condition and cited `evidence` define the repository-specific accepted state.
@@ -86,7 +86,7 @@ Return one JSON object:
 
 - The initial review chose its verdict after judging every applicable AC or requirement and each material surface in `implementationFiles`; a rerun retained unaffected judgments and checked only correction-affected review boundaries.
 - Applicable ACs or requirements and changed contracts were checked against the code and tests at file:line, and each unfulfilled one has one finding.
-- Material additions were necessary and worth their cost over subtraction or reuse, or reported with a reduction and affected source updates.
+- Material additions were necessary and worth their cost over subtraction or reuse, or reported with their affected sources.
 - Required test evidence observes the claimed behavior rather than a placeholder or substitute boundary.
 - Every emitted finding requires correction under the Findings boundary.
 - Applicable `docs/project-context/quality.yaml` dimensions were checked against their cited repository evidence.

@@ -32,7 +32,7 @@ Correct or remove the responsible technical choice, including a previously passe
 
 ## Candidate Comparison
 
-Compare specification candidates using this sequence after the core outcome and validity gates:
+Compare specification candidates for a confirmed problem:
 
 1. Does the change occur in the artifact that owns the decision?
 2. Does it preserve user-required outcomes, explicit constraints, actual consumer obligations, and exclusions while allowing unnecessary technical decisions to be superseded?
