@@ -10,6 +10,8 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 1. [LOAD IF NOT ACTIVE] `documentation-criteria` — document creation rules and templates
 2. [LOAD IF NOT ACTIVE] `subagents-orchestration-guide` — agent coordination and workflow flows
 3. [LOAD IF NOT ACTIVE] `llm-friendly-context` — document update and review handoffs
+4. [LOAD IF NOT ACTIVE] `ai-development-guide` — outcome boundary and repair discipline
+5. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
 **Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
 
@@ -105,7 +107,7 @@ For a minor ADR change, invoke the update agent with `Operation Mode: update`, t
 
 ### Step 5: Document Review
 
-**Review reception:** Unnecessary repairs create lasting work. Before assigning a fix, use Review Resolution to judge no change, removal or narrowing, and reuse first; record why any retained or added mechanism is necessary.
+**Review reception:** Use Review Resolution before assigning a fix.
 
 For Design Doc updates, first verify the updated document against code:
 

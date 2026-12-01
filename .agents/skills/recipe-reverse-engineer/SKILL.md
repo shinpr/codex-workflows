@@ -11,6 +11,7 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 2. [LOAD IF NOT ACTIVE] `ai-development-guide` — evidence and completeness discipline
 3. [LOAD IF NOT ACTIVE] `subagents-orchestration-guide` — agent coordination and review resolution
 4. [LOAD IF NOT ACTIVE] `llm-friendly-context` — generated document handoffs
+5. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
 **Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
 
@@ -88,7 +89,7 @@ Invoke prd-creator agent: "Create reverse-engineered PRD for the following featu
 
 #### Step 3: Code Verification
 
-**Review reception:** Record the Review Resolution disposition before assigning document corrections. Consider no change, removal of unsupported claims, and reuse of existing evidence first. Preserve faithful as-is coverage: this recipe does not authorize code changes or omission of observed behavior to simplify the design. Apply this to each review or verification result that could generate work.
+**Review reception:** Record the Review Resolution disposition before assigning document corrections. For each confirmed problem, consider removing unsupported claims and reusing existing evidence before adding content. Preserve faithful as-is coverage: this recipe does not authorize code changes or omission of observed behavior to simplify the design. Apply this to each review or verification result that could generate work.
 
 **Prerequisite**: $STEP_2_OUTPUT (PRD path from Step 2)
 

@@ -39,8 +39,8 @@ Compare every credible materially distinct option supported by current requireme
 
 | Option | Requirement and repository fit | Current-scope benefit | Lifecycle cost | Maintainability | Material trade-offs |
 |---|---|---|---|---|---|
-| [Option 1] | [fit and evidence] | [benefit required now] | [implementation, operation, change, reversal] | [fit with ownership and representative patterns] | [trade-offs] |
-| [Option 2] | [fit and evidence] | [benefit required now] | [implementation, operation, change, reversal] | [fit with ownership and representative patterns] | [trade-offs] |
+| [Option 1] | [fit and evidence] | [benefit required now] | [operation, future change, reversal] | [fit with ownership and representative patterns] | [trade-offs] |
+| [Option 2] | [fit and evidence] | [benefit required now] | [operation, future change, reversal] | [fit with ownership and representative patterns] | [trade-offs] |
 
 **Selected**: [The smallest sufficient option whose maintainability and lifecycle cost are justified by its current-scope benefit]
 

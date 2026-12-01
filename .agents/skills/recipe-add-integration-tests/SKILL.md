@@ -11,6 +11,9 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 2. [LOAD IF NOT ACTIVE] `integration-e2e-testing` — value-based integration/E2E selection
 3. [LOAD IF NOT ACTIVE] `subagents-orchestration-guide` — review resolution and agent coordination
 4. [LOAD IF NOT ACTIVE] `llm-friendly-context` — task file contract
+5. [LOAD IF NOT ACTIVE] `coding-rules` — repository implementation rules
+6. [LOAD IF NOT ACTIVE] `ai-development-guide` — outcome boundary and repair discipline
+7. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
 **Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
 
@@ -112,7 +115,7 @@ Consume the reviewer decision, actionable findings, and governing basis. Apply O
 
 ### Step 6: Apply Review Fixes
 
-**Review reception:** Unnecessary repairs create lasting work. Before assigning a fix, use Review Resolution to judge no change, removal or narrowing, and reuse first; record why any retained or added mechanism is necessary.
+**Review reception:** Use Review Resolution before assigning a fix.
 
 Proceed when the review passes. When it contains actionable revision findings, apply Review Resolution with the layer-appropriate executor, add repair paths to `taskWriteSet`, and rerun the reviewer.
 

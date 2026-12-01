@@ -30,7 +30,7 @@ For a defective existing prompt structure, compare correcting the existing autho
 
 ## Candidate Comparison
 
-Compare prompt candidates using this sequence after the core outcome and validity gates:
+Compare prompt candidates for a confirmed problem:
 
 1. Does the instruction live at the boundary that owns the decision?
 2. Are priorities, authority, and success conditions coherent across the full instruction path?

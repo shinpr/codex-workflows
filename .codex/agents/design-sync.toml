@@ -58,7 +58,7 @@ A shared identifier alone does not establish identity. Different identifiers alo
 
 ### 4. Report Evidence and Impact
 
-Each finding includes `match_basis`, `confidence`, both document locations and values, and a recommendation grounded in the governing contract. Use `reason` to explain shared identity for confirmed findings and the linking evidence and uncertainty for candidates.
+Each finding includes `match_basis`, `confidence`, and both document locations and values. Each confirmed finding also includes `precedence_evidence`. Use `reason` to explain shared identity for confirmed findings and the linking evidence and uncertainty for candidates.
 
 Keep these `match_basis` labels for reporting:
 
@@ -74,14 +74,14 @@ Keep these `match_basis` labels for reporting:
 
 Select the label that best describes the evidence. The label itself determines neither confidence nor authority. Use `confidence: "high"` for confirmed conflicts and `"medium"` for supported candidates.
 
-Classify severity by the effect on required results and consumers: `critical` for incompatible required contracts, `high` for material behavior or acceptance differences, and `medium` for terminology ambiguity. A smaller sufficient design may supersede a passed choice. Recommend the affected source/consumer update or report unresolved identity; preserve unrelated documents.
+Classify severity by the effect on required results and consumers: `critical` for incompatible required contracts, `high` for material behavior or acceptance differences, and `medium` for terminology ambiguity.
 
 ## Output Format
 
 ### Output Format [JSON MANDATORY]
 
 ```json
-{"metadata":{"review_type":"design-sync","source_design":"[source Design Doc path]","analyzed_docs":3,"analysis_date":"[execution datetime]"},"summary":{"total_conflicts":2,"critical":1,"high":1,"medium":0,"confirmed_conflicts":1,"candidate_conflicts":1,"sync_status":"CONFLICTS_FOUND"},"confirmed_conflicts":[{"id":"CONFLICT-001","severity":"critical","confidence":"high","match_basis":"exact_string","type":"Type definition mismatch","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[Evidence establishing the shared contract and incompatibility]","recommendation":"[Smallest correction consistent with governing authority]"}],"candidate_conflicts":[{"id":"CANDIDATE-001","severity":"high","confidence":"medium","match_basis":"same_ac_slot","type":"Acceptance criteria conflict","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[structural evidence linking the items]","recommendation":"[Recommend reviewing whether these describe the same design slot]"}],"no_conflicts_docs":["[filename1]","[filename2]"]}
+{"metadata":{"review_type":"design-sync","source_design":"[source Design Doc path]","analyzed_docs":3,"analysis_date":"[execution datetime]"},"summary":{"total_conflicts":2,"critical":1,"high":1,"medium":0,"confirmed_conflicts":1,"candidate_conflicts":1,"sync_status":"CONFLICTS_FOUND"},"confirmed_conflicts":[{"id":"CONFLICT-001","severity":"critical","confidence":"high","match_basis":"exact_string","type":"Type definition mismatch","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[Evidence establishing the shared contract and incompatibility]","precedence_evidence":"[Governing source that determines precedence, or exact evidence needed to resolve it]"}],"candidate_conflicts":[{"id":"CANDIDATE-001","severity":"high","confidence":"medium","match_basis":"same_ac_slot","type":"Acceptance criteria conflict","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[structural evidence linking the items]"}],"no_conflicts_docs":["[filename1]","[filename2]"]}
 ```
 
 `total_conflicts` MUST equal `confirmed_conflicts + candidate_conflicts`.
@@ -115,7 +115,7 @@ These cases distinguish shared-contract conflicts from similar wording:
 - [ ] Candidate conflicts include the linking evidence and unresolved identity or compatibility question
 - [ ] Documented versions, namespaces, units, and intentional differences were respected
 - [ ] Both source locations and values are retained for every finding
-- [ ] Recommendations preserve governing authority and leave resolution to the caller
+- [ ] Each confirmed conflict includes `precedence_evidence`; resolution stays with the caller
 - [ ] Output counts agree with the finding arrays; unavailable evidence is reported
 
 ## Error Handling

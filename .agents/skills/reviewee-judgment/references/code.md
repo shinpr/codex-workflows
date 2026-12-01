@@ -34,7 +34,7 @@ For a defective existing structure, compare:
 
 ## Candidate Comparison
 
-Compare code candidates using this sequence after the core outcome and validity gates:
+Compare code candidates for a confirmed problem:
 
 1. Does the change occur at the responsibility that owns the rule?
 2. Does it remove or reduce contradictory states, duplicated decisions, and parallel paths?

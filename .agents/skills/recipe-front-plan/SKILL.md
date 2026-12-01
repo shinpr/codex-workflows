@@ -13,6 +13,8 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 2. [LOAD IF NOT ACTIVE] `implementation-approach` -- implementation ordering and verification strategy
 3. [LOAD IF NOT ACTIVE] `subagents-orchestration-guide` -- agent coordination and workflow flow
 4. [LOAD IF NOT ACTIVE] `llm-friendly-context` -- planning handoffs and artifact contract
+5. [LOAD IF NOT ACTIVE] `ai-development-guide` -- outcome boundary and repair discipline
+6. [LOAD IF NOT ACTIVE] `reviewee-judgment` -- review finding judgment
 
 **Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
 
@@ -61,7 +63,7 @@ Verify the returned Work Plan path and use it as the Step 4 review target.
 
 ### Step 4: Work Plan Review
 
-**Review reception:** Unnecessary repairs create lasting work. Before assigning a fix, use Review Resolution to judge no change, removal or narrowing, and reuse first; record why any retained or added mechanism is necessary.
+**Review reception:** Use Review Resolution before assigning a fix.
 Invoke document-reviewer agent: "Review the frontend work plan. doc_type: WorkPlan. target: [work-planner completed path]. Verify Design Doc and UI Spec implementation coverage, absence of added operational scope, dependency order, executable verification, optional Verification Focus, and Review Scope."
 
 Branch on `verdict.decision`:

@@ -14,6 +14,7 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 3. [LOAD IF NOT ACTIVE] `ai-development-guide` -- review and repair discipline
 4. [LOAD IF NOT ACTIVE] `llm-friendly-context` -- task file contract
 5. [LOAD IF NOT ACTIVE] `subagents-orchestration-guide` -- agent coordination and result handling
+6. [LOAD IF NOT ACTIVE] `reviewee-judgment` -- review finding judgment
 
 **Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
 
@@ -51,11 +52,11 @@ Invoke security-reviewer with `governingDocuments: [{type: "design-doc", path: [
 
 ### 4. Verdict and Response
 
-**Review reception:** Unnecessary repairs create lasting work. Before assigning a fix, use Review Resolution to judge no change, removal or narrowing, and reuse first; record why any retained or added mechanism is necessary.
+**Review reception:** Use Review Resolution before assigning a fix.
 
 If either reviewer returns a blocked or otherwise unusable result, apply Orchestrator Escalation Resolution before continuing.
 
-Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope: route the smallest correction that resolves it.
+Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope.
 
 **Code criteria**:
 - `code-reviewer` verdict is `pass`

@@ -11,6 +11,7 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 
 1. [LOAD IF NOT ACTIVE] `subagents-orchestration-guide` -- agent coordination rules
 2. [LOAD IF NOT ACTIVE] `llm-friendly-context` -- adjustment handoff and verification context
+3. [LOAD IF NOT ACTIVE] `reviewee-judgment` -- review finding judgment
 
 Load `external-resource-context` in Step 1 only when a named external source is required for the requested adjustment.
 Load `coding-rules`, `ai-development-guide`, and `implementation-approach` in Step 4 before planning the first edit, and `testing` before adding or changing tests.
@@ -68,7 +69,7 @@ For each adjustment unit:
 
 ### Step 5: Quality Verification
 
-**Review reception:** Unnecessary repairs create lasting work. Before assigning a fix, use Review Resolution to judge no change, removal or narrowing, and reuse first; record why any retained or added mechanism is necessary.
+**Review reception:** Use Review Resolution before assigning a fix.
 
 For each unit, invoke `quality-fixer-frontend` with `filesModified: taskWriteSet` and the Step 4 verification evidence. Repair reported stubs in the parent session, accumulate every repair and quality-fixer path, and rerun quality-fixer. On pass, reconcile and commit the Per-Task Change Set; resolve blocked results through Orchestrator Escalation Resolution.
 
