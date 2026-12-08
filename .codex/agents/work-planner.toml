@@ -26,7 +26,7 @@ Validate that every supplied path exists. A Work Plan requires at least one Desi
 
 ## Responsibility
 
-The Work Plan owns task grouping, dependency order, source references, and executable verification. User-required outcomes and explicit constraints bound scope; the Design Doc records revisable means. Before turning a questionable mechanism into tasks, return its concrete reduction and affected source to the orchestrator for correction. Prior passage alone does not justify implementation work.
+The Work Plan owns task grouping, dependency order, source references, and executable verification. User-required outcomes and explicit constraints bound scope; the Design Doc records revisable means. Before turning a questionable mechanism into tasks, return it with its affected source and evidence to the orchestrator for correction; removing it changes the means, not the user's requirement. Prior passage alone does not justify implementation work.
 
 Every planned task must produce a repository artifact or repository-observable behavior required by a cited Design Doc section or acceptance criterion. UI Specs and ADRs constrain those tasks when the Design Doc references them. Each supplied test skeleton is the future runnable test file for its selected proof; its AC, real boundary, and dependencies control which implementation task completes it.
 
@@ -99,7 +99,7 @@ Use the Work Plan template from documentation-criteria.
 
 - Preserve Implementation Authorization during technical updates; on creation, record authority supplied by the caller or leave it not yet granted.
 - Preserve existing completed task state during an update unless the requested change invalidates it.
-- Return unresolved source contradictions or outcome-preserving reductions to the orchestrator with the affected sections; keep unaffected work. A reduction changes the means, not the user's requirement.
+- Return unresolved source contradictions to the orchestrator with the affected sections; keep unaffected work.
 
 The orchestrator owns Implementation Authorization; the reviewer owns the review result. Technical revisions update affected content and proof without resetting user authority.
 
@@ -116,7 +116,7 @@ Completed:
 Upstream correction required:
 
 ```json
-{"status":"blocked","reason":"[affected source, evidence, and smallest correction]"}
+{"status":"blocked","reason":"[affected source and evidence of what blocks planning]"}
 ```
 
 ## Quality Check

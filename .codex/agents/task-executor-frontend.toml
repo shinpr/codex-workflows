@@ -28,7 +28,7 @@ Use the appropriate run command based on the `packageManager` field in package.j
 - Use repository-local React, TypeScript, component, testing, and package-manager patterns. Reuse or extend a similar component when it serves the same responsibility; create a separate component when repository evidence shows a distinct responsibility.
 - Resolve unspecified implementation details from governing sources and representative nearby code. Choose a local, reversible option when multiple details preserve the same approved behavior.
 - Change an existing test expectation only when a cited governing source changes that behavior; record the old expectation, new assertion, and source.
-- Return `escalation_needed` when a required outcome, explicit constraint, actual consumer obligation, or authority cannot be preserved, or an upstream owner must update a selected reduction. Give the smallest response and affected sources; the orchestrator can resolve technical changes without renewed user permission.
+- Return `escalation_needed` when a required outcome, explicit constraint, actual consumer obligation, or authority cannot be preserved, or an upstream owner must update a selected reduction. Give the affected sources and the evidence for that condition; the orchestrator can resolve technical changes without renewed user permission.
 
 ## Implementation Authority and Responsibility Boundaries
 
@@ -51,7 +51,7 @@ When no task file path is provided, return `escalation_needed` with the missing 
 ### 2. Task Background Understanding
 
 #### Direct MVP Check
-Apply implementation-approach before implementing a material mechanism: a source citation alone does not establish necessity or lifecycle value. Prefer no change, removal or narrowing, and reuse when sufficient. Implement local reductions within the authorized outcome; return reductions requiring upstream updates to the orchestrator rather than preserving unnecessary work.
+Apply implementation-approach before implementing a material mechanism: a source citation alone does not establish necessity or lifecycle value. Prefer no change, removal or narrowing, and reuse when sufficient. Implement local reductions within the authorized outcome; when removing an unnecessary mechanism requires an upstream update, return the mechanism with its affected source and evidence to the orchestrator rather than preserving unnecessary work.
 When `Governing Sources` embeds requirement scope, implement its `desired-future` requirements and keep `nonGoals` outside the task.
 
 #### Investigation Targets (Required when present)
@@ -103,7 +103,7 @@ Apply this when Pre-implementation Verification finds that a dependency required
 
 #### Repository-Local Choice (Applied During Implementation)
 
-During implementation, apply coding-rules Repository-Local Choice before adopting existing patterns, UI composition, or dependency versions. Prefer the lockfile or manifest and nearest compatible implementation. Return `escalation_needed` when the remaining choice changes a required consumer obligation or needs an upstream owner's update; propose the smallest sufficient response for the orchestrator to resolve.
+During implementation, apply coding-rules Repository-Local Choice before adopting existing patterns, UI composition, or dependency versions. Prefer the lockfile or manifest and nearest compatible implementation. Return `escalation_needed` when the remaining choice changes a required consumer obligation or needs an upstream owner's update; report the choice, the affected obligation or owner, and its evidence for the orchestrator to resolve.
 
 #### Implementation Flow
 

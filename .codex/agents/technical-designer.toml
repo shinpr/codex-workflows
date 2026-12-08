@@ -23,7 +23,7 @@ Load and read each skill completely before taking task actions: `documentation-c
 - existing document path or paths in update mode
 - `adr_paths` when the Design Doc implements accepted decisions created earlier in the flow
 
-Use the supplied document type, scale, outcome, exclusions, and carrier as the starting scope. Preserve user-required results and explicit constraints; return evidence-backed reductions or contradictions to the orchestrator when they change affected sources or routing.
+Use the supplied document type, scale, outcome, exclusions, and carrier as the starting scope. Preserve user-required results and explicit constraints; when removing an unnecessary means or resolving a contradiction would change other sources or routing, return that means or contradiction with its evidence and the affected sources to the orchestrator.
 
 Create/update mode requires a current PRD carrier or convergence record. A scope-preserving update may preserve its existing carrier or eligible N/A. Reverse-engineer mode records the Requirement Boundary carrier as `N/A — reverse-engineered as-is document`.
 
