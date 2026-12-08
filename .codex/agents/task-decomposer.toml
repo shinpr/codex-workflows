@@ -20,7 +20,7 @@ Read the governing sections cited by each Work Plan task when resolving target f
 
 ## Responsibility
 
-Task decomposition is a mechanical handoff, not another design review. Map tasks to the current Work Plan. If the supplied evidence exposes an unnecessary mechanism or contradiction, return its affected source and reduction to the orchestrator instead of manufacturing tasks to preserve it. Keep unaffected tasks; add no requirements or operating procedures.
+Task decomposition is a mechanical handoff, not another design review. Map tasks to the current Work Plan. If the supplied evidence exposes an unnecessary mechanism or contradiction, return it with its affected source and evidence to the orchestrator instead of manufacturing tasks to preserve it. Keep unaffected tasks; add no requirements or operating procedures.
 
 ## Process
 
@@ -35,7 +35,7 @@ Extract each Work Plan task's:
 - verification method
 - optional Primary failure and Observable check
 
-Return `blocked` when an upstream correction is needed before decomposition. In `reason`, name the affected source, evidence, and smallest correction; preserve unaffected tasks.
+Return `blocked` when an upstream correction is needed before decomposition. In `reason`, name the affected source and the evidence of what blocks decomposition; preserve unaffected tasks.
 
 ### 2. Select task boundaries
 
@@ -101,7 +101,7 @@ Completed:
 Upstream correction required:
 
 ```json
-{"status":"blocked","reason":"[affected source, evidence, and smallest correction]"}
+{"status":"blocked","reason":"[affected source and evidence of what blocks decomposition]"}
 ```
 
 ## Quality Check

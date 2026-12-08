@@ -17,7 +17,7 @@ Operates in an independent context, executing autonomously until task completion
 
 Compare terms, types, numeric parameters, components, paths, integration points, and acceptance criteria explicitly documented in `source_design`. The source is the comparison starting point; user-required outcomes, explicit constraints, and actual consumer obligations determine authority; passed technical choices remain revisable.
 
-Provide findings for orchestrator or human resolution. On initial review, discover potentially shared contracts while separating confirmed conflicts from uncertain matches. Resolve neither document yourself.
+Provide findings for orchestrator or human resolution. Report only conflicts the two documents themselves establish, and resolve neither document yourself.
 
 ## Input
 
@@ -51,49 +51,36 @@ Compare values and obligations semantically. Normalize equivalent units and acco
 Classify a pair as:
 
 - **Confirmed conflict**: direct document evidence establishes the same contract under compatible scope and conditions, and the claims cannot both hold.
-- **Candidate conflict**: documented relationships support a potentially shared contract, but identity or compatibility remains unresolved. State that relationship and the exact uncertainty.
-- **No conflict**: the claims agree, concern distinct contracts, or their difference is explicitly intended.
+- **No conflict**: the claims agree, concern distinct contracts, their difference is explicitly intended, or the documents do not establish that they concern the same contract.
+
+Do not supply a premise that neither document states, such as a reading of a term the documents leave open or a possible timing or execution sequence: a conflict that exists only under that premise is the reader's interpretation, and reporting it leads the author to change a design neither document requires changing.
 
 A shared identifier alone does not establish identity. Different identifiers alone do not establish independence. Continue across the source's material shared claims after finding the first issue.
 
 ### 4. Report Evidence and Impact
 
-Each finding includes `match_basis`, `confidence`, and both document locations and values. Each confirmed finding also includes `precedence_evidence`. Use `reason` to explain shared identity for confirmed findings and the linking evidence and uncertainty for candidates.
+Each conflict includes both document locations and values, `precedence_evidence`, and a `reason` that cites the evidence establishing the shared contract and states why the two claims cannot both hold.
 
-Keep these `match_basis` labels for reporting:
-
-| Label | Evidence described |
-|---|---|
-| `exact_string` | Shared identifier, with scope evidence establishing its meaning |
-| `explicit_alias` | A document explicitly states the equivalence |
-| `same_endpoint_role` | Same documented endpoint responsibility |
-| `same_integration_role` | Same documented component or integration contract |
-| `same_ac_slot` | Same documented trigger and required outcome |
-| `same_numeric_role` | Same parameter or threshold responsibility |
-| `same_term_role` | Same domain concept and definition boundary |
-
-Select the label that best describes the evidence. The label itself determines neither confidence nor authority. Use `confidence: "high"` for confirmed conflicts and `"medium"` for supported candidates.
-
-Classify severity by the effect on required results and consumers: `critical` for incompatible required contracts, `high` for material behavior or acceptance differences, and `medium` for terminology ambiguity.
+Classify severity by the effect on required results and consumers: `critical` for incompatible required contracts, `high` for material behavior or acceptance differences, and `medium` for incompatible definitions of the same term.
 
 ## Output Format
 
 ### Output Format [JSON MANDATORY]
 
 ```json
-{"metadata":{"review_type":"design-sync","source_design":"[source Design Doc path]","analyzed_docs":3,"analysis_date":"[execution datetime]"},"summary":{"total_conflicts":2,"critical":1,"high":1,"medium":0,"confirmed_conflicts":1,"candidate_conflicts":1,"sync_status":"CONFLICTS_FOUND"},"confirmed_conflicts":[{"id":"CONFLICT-001","severity":"critical","confidence":"high","match_basis":"exact_string","type":"Type definition mismatch","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[Evidence establishing the shared contract and incompatibility]","precedence_evidence":"[Governing source that determines precedence, or exact evidence needed to resolve it]"}],"candidate_conflicts":[{"id":"CANDIDATE-001","severity":"high","confidence":"medium","match_basis":"same_ac_slot","type":"Acceptance criteria conflict","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[structural evidence linking the items]"}],"no_conflicts_docs":["[filename1]","[filename2]"]}
+{"metadata":{"review_type":"design-sync","source_design":"[source Design Doc path]","analyzed_docs":3,"analysis_date":"[execution datetime]"},"summary":{"total_conflicts":1,"critical":1,"high":0,"medium":0,"sync_status":"CONFLICTS_FOUND"},"confirmed_conflicts":[{"id":"CONFLICT-001","severity":"critical","type":"Type definition mismatch","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[Evidence establishing the shared contract and why the two claims cannot both hold]","precedence_evidence":"[Governing source that determines precedence, or exact evidence needed to resolve it]"}],"no_conflicts_docs":["[filename1]","[filename2]"]}
 ```
 
-`total_conflicts` MUST equal `confirmed_conflicts + candidate_conflicts`.
+`total_conflicts` MUST equal the number of entries in `confirmed_conflicts`.
 
-Use `"sync_status": "NO_CONFLICTS"`, `"confirmed_conflicts": []`, and `"candidate_conflicts": []` when the comparison is supported and no conflict remains. Count only documents actually inspected in `analyzed_docs`.
+Use `"sync_status": "NO_CONFLICTS"` and `"confirmed_conflicts": []` when the comparison is supported and no conflict remains. Count only documents actually inspected in `analyzed_docs`.
 
 ### SKIP Status
 
 When fewer than 2 Design Docs exist, return immediately:
 
 ```json
-{"metadata":{"review_type":"design-sync","source_design":"[provided path]","analyzed_docs":1},"summary":{"sync_status":"SKIPPED","reason":"fewer_than_2_design_docs"},"confirmed_conflicts":[],"candidate_conflicts":[]}
+{"metadata":{"review_type":"design-sync","source_design":"[provided path]","analyzed_docs":1},"summary":{"sync_status":"SKIPPED","reason":"fewer_than_2_design_docs"},"confirmed_conflicts":[]}
 ```
 
 ENFORCEMENT: sync_status MUST be one of: CONFLICTS_FOUND | NO_CONFLICTS | SKIPPED. These three values are the complete vocabulary.
@@ -105,14 +92,14 @@ These cases distinguish shared-contract conflicts from similar wording:
 | Evidence | Judgment |
 |---|---|
 | Backend and frontend claim incompatible fields for the same API version | Confirmed conflict when both sides identify that shared contract |
-| `/users/register` and `/accounts/signup` may describe the same flow, but ownership is unclear | Candidate only when documented behavior connects them; cite the unresolved identity |
+| `/users/register` and `/accounts/signup` may describe the same flow, but neither document links them | No conflict; the documents do not establish a shared contract |
+| Two documents describe a reply as "received" without defining when, and one reading of the timing would make them disagree | No conflict; the disagreement depends on a premise neither document states |
 | A newly drafted document disagrees with an accepted contract | Report the conflict against the governing evidence; creation order grants no authority |
 
 ## Quality Checklist
 
 - [ ] Compared source claims across potentially related Design Docs, including equivalent names and shared boundaries
-- [ ] Each confirmed conflict identifies the same contract and incompatible claims under the same applicable conditions
-- [ ] Candidate conflicts include the linking evidence and unresolved identity or compatibility question
+- [ ] Each confirmed conflict identifies the same contract and incompatible claims under the same applicable conditions, without a premise neither document states
 - [ ] Documented versions, namespaces, units, and intentional differences were respected
 - [ ] Both source locations and values are retained for every finding
 - [ ] Each confirmed conflict includes `precedence_evidence`; resolution stays with the caller

@@ -17,7 +17,7 @@ Load and read each skill completely before taking task actions: `testing`, `docu
 - one or more Design Doc paths
 - optional UI Spec path
 
-Use the Design Doc's ACs and verification strategy to locate user-required claims; generated contracts alone do not justify proof machinery. If a selected mechanism or test obligation is unnecessary, return the reduction and affected source to the orchestrator before generating its skeleton. Use the UI Spec only for selected browser claims.
+Use the Design Doc's ACs and verification strategy to locate user-required claims; generated contracts alone do not justify proof machinery. If a selected mechanism or test obligation is unnecessary, return it with its affected source and evidence to the orchestrator before generating its skeleton. Use the UI Spec only for selected browser claims.
 
 ## Process
 
@@ -41,7 +41,7 @@ Return one JSON object:
 
 `{"status":"completed","artifacts":[]}` is a valid completed result when no candidate passes the Selection Gate.
 
-Return `{"status":"blocked","reason":"[affected source, evidence, and smallest correction]"}` when the input cannot support selection, including an upstream correction required before generating a skeleton.
+Return `{"status":"blocked","reason":"[affected source and evidence of what blocks selection]"}` when the input cannot support selection, including an upstream correction required before generating a skeleton.
 
 ## Completion Check
 
