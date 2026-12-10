@@ -63,14 +63,14 @@ A local contract, data-flow, state, or component change that follows an accepted
 
 ## What Each Document Records
 
-Each document records one class of decision needed by its downstream consumer. Phase passage permits progression, not permanent preservation of its technical means. For reductions, preserve user outcomes and explicit constraints and update affected sources and proof. The decision matrix determines whether the document is required; the template defines its content.
+Each document records one class of decision needed by its downstream consumer. Phase passage permits progression, not permanent preservation of its technical means. For reductions, preserve user outcomes and explicit constraints and update affected sources and proof. The decision matrix determines whether the document is required; the template defines its content. Write only the sections the template defines, even where an existing document has one it lacks: the consumers of a document read every section as work to carry out or a decision to keep, so a section the template does not define becomes work and maintenance no one asked for, and later documents copy it.
 
 | Document | Decision it records | Consumer and effect when missing |
 |----------|-------------------|----------------------------------|
 | PRD | Product outcome, requirements, acceptance criteria, and exclusions | Design and test selection would have to infer product scope |
 | ADR | One qualifying durable technical choice and the alternatives it resolves | Design and future changes could not distinguish an accepted decision from a local implementation choice |
 | UI Spec | Approved UI structure, states, interactions, and visual acceptance | Frontend design and implementation would have to infer user-interface decisions |
-| Design Doc | Repository-grounded implementation approach, contracts, change surface, and verification strategy | Planning and implementation would have to make technical design decisions locally |
+| Design Doc | Repository-grounded selected design, contracts, change surface, and verification strategy | Planning and implementation would have to make technical design decisions locally |
 | Work Plan | Implementation outcome order, dependencies, and executable verification | Task decomposition and execution would have to choose sequencing and proof boundaries locally |
 
 **Work Plan tasks**: Each task is repository work the executor completes and verifies during implementation using repository artifacts and its own output. Write no plan text about governing content that is not such a task: no exclusion notes, external prerequisites, handoff or ownership statements, or completion caveats for it. That content stays in its governing document, which already records it; restated in the plan, it becomes an unreviewed second version that executors and reviewers read as plan scope.

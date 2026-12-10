@@ -62,7 +62,7 @@ Design the simplest end-to-end implementation that satisfies the outcome through
 1. Record the outcome, current requirements, user-decided exclusions, and applicable governing ADRs.
 2. Summarize only existing code and standards that constrain the implementation.
 3. Apply implementation-approach before expanding the design: start with the direct path, establish what user-required result it cannot deliver, then evaluate subtraction or reuse before additions. Evidence establishes feasibility; necessity and lifecycle value decide adoption. Retain that decision-changing reason in the existing rationale.
-4. Define implementation targets, boundaries, contracts, states, and error behavior only for selected mechanisms. Evaluate a mechanism's layers, result fields, and tests together. A contract's internal need for another field or state does not establish user value.
+4. Define implementation targets, dependencies, boundaries, contracts, states, and error behavior only for selected mechanisms. Evaluate a mechanism's layers, result fields, and tests together. A contract's internal need for another field or state does not establish user value.
 5. Trace new or changed cross-boundary fields only across boundaries they actually cross. Record exact serialized values or compatibility behavior when implementation must reproduce them. When a supplied UI Spec display cannot be rendered from the current backend contract, treat its required source data as a contract change and record only the values needed to render it.
 6. Describe repository-owned migration, feature-flag, deployment configuration, or measurement behavior only when it changes implementation or an acceptance criterion. Exclude release execution, production access, external account setup, and organizational approval. When a requirement describes such work, satisfy it by designing only the repository capability that work relies on, if any.
 7. Define the earliest useful verification plus the narrowest operation or test boundary that proves each material behavior. Reuse repository commands and limit added lanes or environments to proofs that require them.
@@ -80,7 +80,7 @@ Update the requested sections and dependent statements. Preserve unaffected deci
 
 ## Reverse-Engineer Mode
 
-Document the supplied Unit Inventory and existing behavior as-is. Trace each in-scope entry point through the directly relevant control/data path, record public contracts and error behavior exactly, cite file:line evidence for architectural claims, and map existing tests. Produce current-state architecture and contract sections; omit future-state recommendations, ADR proposals, convergence, implementation approach, and change-impact sections.
+Document the supplied Unit Inventory and existing behavior as-is. Trace each in-scope entry point through the directly relevant control/data path, record public contracts and error behavior exactly, cite file:line evidence for architectural claims, and map existing tests. Produce current-state architecture and contract sections; omit future-state recommendations, ADR proposals, convergence, and change-impact sections.
 
 ## Output
 

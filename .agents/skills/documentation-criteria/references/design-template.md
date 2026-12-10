@@ -49,7 +49,7 @@ Record only evidence that constrains an implementation or verification decision.
 
 ### Components and Flow
 
-[Describe the components and control/data flow needed to implement the change. Use a diagram only when prose or a compact table does not make a material relationship clear.]
+[Describe the components, their dependencies, and the control/data flow needed to implement the change. Use a diagram only when prose or a compact table does not make a material relationship clear.]
 
 ### Contracts, State, and Persistence (When Applicable)
 
@@ -70,13 +70,6 @@ For a value crossing multiple serialization boundaries, add its actual propagati
 ### Repository-Owned Migration, Flag, or Deployment Behavior (When Applicable)
 
 [Schema cutover, compatibility path, feature-flag behavior, or checked-in deployment configuration that changes implementation or an AC. Exclude release execution, production access, external account setup, and organizational approval.]
-
-## Implementation Approach
-
-- Slicing: [vertical | foundation-first | hybrid]
-- Dependency order: [only verified ordering constraints]
-- First observable checkpoint: [earliest implementation state that proves useful behavior]
-- Rationale: [why this is the smallest sufficient order]
 
 ## Verification Strategy
 
