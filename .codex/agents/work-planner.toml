@@ -40,7 +40,7 @@ Read the governing Design Doc sections and collect only information that changes
 
 - implementation targets and acceptance criteria
 - named repository contracts, wiring, migrations, and configuration changes
-- implementation dependencies and the selected implementation approach
+- implementation dependencies
 - verification methods and early verification points
 - explicit protected boundaries that the implementation must preserve
 - Material Risks whose in-scope response changes a task outcome, dependency, protected boundary, or verification
@@ -48,8 +48,6 @@ Read the governing Design Doc sections and collect only information that changes
 Use paths and section references instead of copying design content into the Work Plan.
 
 ### 2. Form outcome-oriented tasks
-
-Apply the selected implementation approach in this order:
 
 1. Start from the Design Doc's Selected Design and ACs, tracing material obligations to user-required results. Apply implementation-approach to remove unnecessary work before task decomposition; coordinate affected source updates rather than planning work solely to preserve the document.
 2. Choose the first vertical slice within that scope as the smallest coherent AC group that can expose representative MVP behavior from its trigger or input through the required repository path to an observable result at the required verification boundary.
@@ -91,7 +89,7 @@ Plan each task as the repository work defined by the Work Plan tasks rule in doc
 
 ### 5. Compose phases
 
-Follow the implementation approach and dependency order selected by the Design Doc. Each phase ends at a shared observable verification point. Put the Design Doc's early verification in the earliest applicable phase.
+Each phase ends at a shared observable verification point. Put the Design Doc's early verification in the earliest applicable phase.
 
 ### 6. Write the Work Plan
 

@@ -25,7 +25,7 @@ The orchestrator records user authority here; review results stay in the reviewe
 
 ## Implementation Phases
 
-Use the implementation approach and dependency order from the Design Doc. Each phase groups work that reaches a shared observable verification point. Keep implementation, tests, configuration, wiring, and documentation together when they become complete at that point.
+Each phase groups work that reaches a shared observable verification point. Keep implementation, tests, configuration, wiring, and documentation together when they become complete at that point.
 
 ### Phase 1: [First implementation outcome]
 
