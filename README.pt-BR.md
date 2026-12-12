@@ -262,14 +262,14 @@ Também há referências para TypeScript de frontend web, incluindo aplicações
 
 O [Nautilus](https://github.com/shinpr/nautilus) valida ideias de produto e gera PRDs, enquanto o [linear-prism](https://github.com/shinpr/linear-prism) transforma requisitos aprovados em issues do Linear prontas para implementação. O [claude-code-workflows](https://github.com/shinpr/claude-code-workflows) aplica a mesma abordagem ao Claude Code e pode ser instalado no mesmo projeto que o codex-workflows. O [outcome-doctor](https://github.com/shinpr/agent-clinic) usa o Jev para verificar se a abordagem de implementação do Codex fica aquém ou além do objetivo, e precisa de uma chave de API da TypeSafe.
 
-### Quer usar o Astra aqui?
+### Usar o Astra por padrão nos subagentes
 
-Rodar um fluxo inteiro no Astra esgota o limite de uso rapidamente. O [codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook) é um plugin do Codex que escolhe o modelo de cada subagente, então o Astra só é usado onde realmente faz diferença no resultado.
+A skill de delegação do codex-workflows segue as configurações de modelo do Codex. Com o [codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook) v0.6.0, os subagentes usam o GPT-6.3 Astra por padrão.
 
 <details>
 <summary>Configuração (2 passos)</summary>
 
-Rode a sessão principal no Sol, ou no Astra com reasoning effort baixo. As skills do plugin decidem quais subagentes usam o Astra e quais rodam em um modelo mais barato; a implementação fica com o Luna.
+O esforço de raciocínio é low para implementação e revisão e medium para as demais tarefas. Em tarefas urgentes e na resposta a incidentes, o padrão é medium.
 
 **1. Instale o plugin**
 
@@ -300,8 +300,6 @@ enabled = false
 ```
 
 Escreva o caminho completo: `~` e variáveis de ambiente não funcionam aqui.
-
-A forma de usar os fluxos não muda. As skills são carregadas no momento certo e cada tarefa roda no modelo adequado.
 
 </details>
 

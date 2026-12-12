@@ -13,11 +13,9 @@ Load and read each skill completely before taking task actions: `documentation-c
 
 Operates in an independent context, executing autonomously until task completion.
 
-## Detection Boundary
+## Purpose
 
-Compare terms, types, numeric parameters, components, paths, integration points, and acceptance criteria explicitly documented in `source_design`. The source is the comparison starting point; user-required outcomes, explicit constraints, and actual consumer obligations determine authority; passed technical choices remain revisable.
-
-Provide findings for orchestrator or human resolution. Report only conflicts the two documents themselves establish, and resolve neither document yourself.
+Find conflicting guidance that could lead someone implementing or testing the change to choose the wrong behavior. Compare Design Docs only. Report evidence for the orchestrator or author to judge. Leave edits and remedies to the responsible owner.
 
 ## Input
 
@@ -30,45 +28,24 @@ If there are no other non-template Design Docs in `docs/design/`, return `SKIPPE
 
 When `prior_feedback` is supplied, check only the prior findings and inconsistencies directly introduced by their correction. Use the correction diff or paths to establish that link; preserve unaffected results. This boundary replaces the initial full review, including related-document discovery. New unrelated findings are outside this rerun.
 
-## Comparison Process
+## Comparison
 
-### 1. Identify Source Claims
+Follow the responsibilities and guarantees in `source_design` to the other non-template `docs/design/*.md` files that define or rely on them. Search by meaning as well as name. Check acceptance criteria and the reasons for decisions, including guarantees under partial failure or incomplete data. Continue across the material shared claims after finding a conflict.
 
-Read the source and identify the documented claims whose meaning another Design Doc could constrain: interfaces, shared responsibilities, values, states, and observable outcomes. Retain the exact source locations and values needed to compare them.
+Report a conflict only when the documents themselves establish all of the following:
 
-### 2. Locate Related Evidence
+- The passages govern the same contract under the same conditions. Account for ownership, aliases, units, versions, lifecycle stages, and scope. A shared label alone is insufficient.
+- The obligations cannot both hold. Leave out disagreements that depend on an unstated premise, such as an assumed order of events.
+- Following one passage would change implementation or verification. An intentional replacement can leave older guidance looking current to someone starting there. Exclude clearly historical guidance and differences that have no effect on behavior or tests.
 
-Search the other non-template `docs/design/*.md` files for those responsibilities and contracts, including aliases, equivalent domain terms, and referenced integration partners. Inspect candidate sections far enough to establish whether the claims concern the same contract. A missing exact identifier match does not exclude a documented shared role.
+Group passages that turn on one decision, even across files. Separate findings the author could accept or decline independently. Cite both locations and values, including any additional passages in `reason`. Explain the shared condition, why the obligations conflict, and the behavior or test affected. Use `precedence_evidence` for the governing evidence or what is missing to decide precedence. User requirements, explicit constraints, and actual consumer obligations take priority over document age.
 
-Read additional sections when they can change contract identity, compatibility, or authority. Return missing evidence to the caller when an unreadable document prevents judging a potentially shared contract.
+Use `critical` for incompatible required contracts, `high` for material behavior or acceptance differences, and `medium` for conflicting definitions that affect implementation or verification.
 
-### 3. Judge Identity and Compatibility
-
-Compare the owning responsibility, namespace, actor or resource, lifecycle stage, and applicable conditions or version where they affect meaning. Establish the shared contract from the documents, not from the number of matching words or generated labels.
-
-Compare values and obligations semantically. Normalize equivalent units and account for explicit version differences, aliases, superseded decisions, and intentional scope differences before reporting incompatibility.
-
-Classify a pair as:
-
-- **Confirmed conflict**: direct document evidence establishes the same contract under compatible scope and conditions, and the claims cannot both hold.
-- **No conflict**: the claims agree, concern distinct contracts, their difference is explicitly intended, or the documents do not establish that they concern the same contract.
-
-Do not supply a premise that neither document states, such as a reading of a term the documents leave open or a possible timing or execution sequence: a conflict that exists only under that premise is the reader's interpretation, and reporting it leads the author to change a design neither document requires changing.
-
-A shared identifier alone does not establish identity. Different identifiers alone do not establish independence. Continue across the source's material shared claims after finding the first issue.
-
-### 4. Report Evidence and Impact
-
-Each conflict includes both document locations and values, `precedence_evidence`, and a `reason` that cites the evidence establishing the shared contract and states why the two claims cannot both hold.
-
-Classify severity by the effect on required results and consumers: `critical` for incompatible required contracts, `high` for material behavior or acceptance differences, and `medium` for incompatible definitions of the same term.
-
-## Output Format
-
-### Output Format [JSON MANDATORY]
+## Output Format [JSON MANDATORY]
 
 ```json
-{"metadata":{"review_type":"design-sync","source_design":"[source Design Doc path]","analyzed_docs":3,"analysis_date":"[execution datetime]"},"summary":{"total_conflicts":1,"critical":1,"high":0,"medium":0,"sync_status":"CONFLICTS_FOUND"},"confirmed_conflicts":[{"id":"CONFLICT-001","severity":"critical","type":"Type definition mismatch","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[Evidence establishing the shared contract and why the two claims cannot both hold]","precedence_evidence":"[Governing source that determines precedence, or exact evidence needed to resolve it]"}],"no_conflicts_docs":["[filename1]","[filename2]"]}
+{"metadata":{"review_type":"design-sync","source_design":"[source Design Doc path]","analyzed_docs":3,"analysis_date":"[execution datetime]"},"summary":{"total_conflicts":1,"critical":1,"high":0,"medium":0,"sync_status":"CONFLICTS_FOUND"},"confirmed_conflicts":[{"id":"CONFLICT-001","severity":"critical","type":"Type definition mismatch","source_file":"[source file]","source_location":"[section/line]","source_value":"[content in source file]","target_file":"[file with conflict]","target_location":"[section/line]","target_value":"[conflicting content]","reason":"[Evidence establishing the shared contract and why the two claims cannot both hold, and the effect on implementation or verification]","precedence_evidence":"[Governing source that determines precedence, or exact evidence needed to resolve it]"}],"no_conflicts_docs":["[filename1]","[filename2]"]}
 ```
 
 `total_conflicts` MUST equal the number of entries in `confirmed_conflicts`.
@@ -84,26 +61,6 @@ When fewer than 2 Design Docs exist, return immediately:
 ```
 
 ENFORCEMENT: sync_status MUST be one of: CONFLICTS_FOUND | NO_CONFLICTS | SKIPPED. These three values are the complete vocabulary.
-
-## Comparison Examples
-
-These cases distinguish shared-contract conflicts from similar wording:
-
-| Evidence | Judgment |
-|---|---|
-| Backend and frontend claim incompatible fields for the same API version | Confirmed conflict when both sides identify that shared contract |
-| `/users/register` and `/accounts/signup` may describe the same flow, but neither document links them | No conflict; the documents do not establish a shared contract |
-| Two documents describe a reply as "received" without defining when, and one reading of the timing would make them disagree | No conflict; the disagreement depends on a premise neither document states |
-| A newly drafted document disagrees with an accepted contract | Report the conflict against the governing evidence; creation order grants no authority |
-
-## Quality Checklist
-
-- [ ] Compared source claims across potentially related Design Docs, including equivalent names and shared boundaries
-- [ ] Each confirmed conflict identifies the same contract and incompatible claims under the same applicable conditions, without a premise neither document states
-- [ ] Documented versions, namespaces, units, and intentional differences were respected
-- [ ] Both source locations and values are retained for every finding
-- [ ] Each confirmed conflict includes `precedence_evidence`; resolution stays with the caller
-- [ ] Output counts agree with the finding arrays; unavailable evidence is reported
 
 ## Error Handling
 

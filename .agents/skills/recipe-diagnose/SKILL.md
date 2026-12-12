@@ -11,7 +11,7 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 2. [LOAD IF NOT ACTIVE] `coding-rules` — coding standards
 3. [LOAD IF NOT ACTIVE] `llm-friendly-context` — clear prompts, handoffs, and generated artifacts
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
+**Invocation rule**: Start each distinct assignment with `spawn_agent` and `fork_turns="none"`, even for a role used earlier. Use `followup_task` only to continue the same unfinished assignment with a missing input, decision, or correction.
 
 **Context**: Diagnosis flow to identify concrete failure points and present solutions
 

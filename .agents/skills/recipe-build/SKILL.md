@@ -14,8 +14,6 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 5. `llm-friendly-context`
 6. `reviewee-judgment`
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation. Supply the exact artifact paths needed by that specialist.
-
 ## Orchestrator Role
 
 The orchestrator owns plan selection, approval dialogue, task-set computation, routing, commits, and completion reporting. Invoke specialist agents for task decomposition, implementation, test review, quality repair, and final verification. A user-requested plan revision follows Work Plan Authorization.

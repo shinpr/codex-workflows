@@ -17,8 +17,6 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 8. [LOAD IF NOT ACTIVE] `implementation-approach` — implementation ordering and verification strategy
 9. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation. Supply only the exact artifacts needed by that specialist.
-
 Requirements or continuation instruction: $ARGUMENTS
 
 ## Entry

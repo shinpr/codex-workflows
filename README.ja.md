@@ -262,14 +262,14 @@ Webフロントエンドで使うTypeScript向けには、Reactアプリケー�
 
 [Nautilus](https://github.com/shinpr/nautilus)はプロダクトのアイデアを検証してPRDにまとめ、[linear-prism](https://github.com/shinpr/linear-prism)は承認済みの要件を実装可能なLinearのissueへ整理します。[claude-code-workflows](https://github.com/shinpr/claude-code-workflows)は同じアプローチをClaude Code向けに提供し、codex-workflowsと同じプロジェクトにインストールできます。[outcome-doctor](https://github.com/shinpr/agent-clinic)は、Codexの実装方針が目的に対して過不足ないかをJevで検査します。TypeSafeのAPIキーが必要です。
 
-### Astraを効率よく使いたい場合
+### サブエージェントの既定モデルをAstraにする場合
 
-ワークフロー全体をAstraで走らせると、利用枠をすぐ使い切ります。[codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook)はサブエージェントごとにモデルを選ぶCodexプラグインで、結果に差が出る場面だけでAstraを使えます。
+codex-workflowsに含まれる委譲スキルは、モデルの選択をCodexの設定に任せます。[codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook) v0.6.0を使うと、サブエージェントの既定モデルがGPT-6.3 Astraになります。
 
 <details>
 <summary>セットアップ（2ステップ）</summary>
 
-メインのCodexセッションはSol、またはAstraをlow reasoning effortで動かします。どのサブエージェントにAstraを割り当て、どれを軽いモデルで動かすかはプラグインのスキルが判断します。実装はLunaが担当します。
+推論の強度は実装とレビューがlow、それ以外はmediumです。急ぎの作業とインシデント対応では、作業の種類にかかわらずmediumが既定です。
 
 **1. プラグインをインストールする**
 
@@ -300,8 +300,6 @@ enabled = false
 ```
 
 パスはフルパスで書きます。`~`や環境変数は使えません。
-
-ワークフローの使い方は変わりません。スキルが適切なタイミングで読み込まれ、タスクに合ったモデルが使われます。
 
 </details>
 

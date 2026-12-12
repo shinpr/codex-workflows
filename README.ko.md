@@ -262,14 +262,14 @@ React 애플리케이션을 포함한 웹 프런트엔드 TypeScript용 참고 �
 
 [Nautilus](https://github.com/shinpr/nautilus)는 제품 아이디어를 검증해 PRD로 만들고, [linear-prism](https://github.com/shinpr/linear-prism)은 승인된 요구사항을 바로 구현할 수 있는 Linear 이슈로 정리합니다. [claude-code-workflows](https://github.com/shinpr/claude-code-workflows)는 같은 접근 방식을 Claude Code에 적용하며 codex-workflows와 같은 프로젝트에 설치할 수 있습니다. [outcome-doctor](https://github.com/shinpr/agent-clinic)는 Codex의 구현 방침이 목적에 비해 과하거나 부족하지 않은지 Jev로 검사합니다. TypeSafe API 키가 필요합니다.
 
-### Astra를 효율적으로 쓰려면
+### 하위 에이전트의 기본 모델을 Astra로 설정하기
 
-워크플로 전체를 Astra로 실행하면 사용 한도를 금방 소진합니다. [codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook)은 하위 에이전트마다 모델을 고르는 Codex 플러그인이라, 결과에 차이가 나는 작업에만 Astra를 씁니다.
+codex-workflows에 포함된 위임 스킬은 Codex의 모델 설정을 따릅니다. [codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook) v0.6.0을 사용하면 하위 에이전트의 기본 모델이 GPT-6.3 Astra로 바뀝니다.
 
 <details>
 <summary>설정(2단계)</summary>
 
-메인 Codex 세션은 Sol로 실행하거나, reasoning effort를 low로 설정한 Astra로 실행합니다. 어떤 하위 에이전트에 Astra를 쓰고 어떤 것을 더 가벼운 모델로 돌릴지는 플러그인 스킬이 결정합니다. 구현은 Luna가 맡습니다.
+추론 강도는 구현과 리뷰에 low를, 그 외 작업에 medium을 사용합니다. 긴급 작업과 인시던트 대응은 작업 유형에 관계없이 medium이 기본값입니다.
 
 **1. 플러그인 설치**
 
@@ -300,8 +300,6 @@ enabled = false
 ```
 
 경로는 전체 경로로 적습니다. `~`나 환경 변수는 쓸 수 없습니다.
-
-워크플로 사용 방식은 그대로입니다. 스킬이 필요한 시점에 로드되고, 작업에 맞는 모델이 사용됩니다.
 
 </details>
 

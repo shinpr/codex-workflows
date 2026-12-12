@@ -14,8 +14,6 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 5. [LOAD IF NOT ACTIVE] `subagents-orchestration-guide` — agent coordination and result handling
 6. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
-
 **Context**: Post-implementation quality assurance
 
 ## Orchestrator Definition

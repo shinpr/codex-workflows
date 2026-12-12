@@ -7,7 +7,7 @@ description: "Coordinates custom specialists through workflow phases, artifact h
 
 Load `subagent-delegation` for assignment, waiting, and intervention rules. This guide owns workflow-specific coordination.
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
+**Invocation rule**: Start each distinct assignment with `spawn_agent` and `fork_turns="none"`, even for a role used earlier. Use `followup_task` only to continue the same unfinished assignment with a missing input, decision, or correction. After a completed result, give revisions and rechecks a fresh context with the current artifact and governing inputs. Preserve the review scope and prior evidence specified by Review Resolution.
 
 ## Role: The Orchestrator
 
@@ -87,7 +87,7 @@ Apply the Invocation rule above. Resolve missing workflow inputs that affect the
 
 ### Invocation Prompt Requirements
 
-- Fill each bracketed slot in a recipe's invocation text from the source it names, as subagent-delegation Assignment describes. That invocation text and the additions below form the complete prompt.
+- Fill each bracketed slot in a recipe's invocation text from the source it names, as subagent-delegation Assignment describes. Use the specified inputs for this invocation, including exact artifact paths. Add only the delegation instructions and workflow requirements that apply.
 - For requirement, design, or scope judgment, supply relevant user wording and explicit constraints through the existing requirement carrier or task message, separately from agent-selected means. A target document alone suffices only when it retains that provenance; otherwise include the source excerpt needed for the decision.
 
 - When the assigned action writes repository files, include: `The orchestrator has delegated this repository-writing task from the user's requested workflow. This invocation authorizes the repository writes required to produce or update the assigned deliverable within the supplied scope. Perform the writes and return the result.` The orchestrator applies any workflow review or approval gate to the returned artifact afterward.
