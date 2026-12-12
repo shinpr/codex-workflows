@@ -18,8 +18,6 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 
 Load `external-resource-context` in Step 4 only when a named external source is required for the current design or verification decision.
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
-
 ## Orchestrator Definition
 
 **Core Identity**: Coordinate frontend design, make workflow decisions from compact specialist materials, and invoke specialists for analysis, authoring, and review.

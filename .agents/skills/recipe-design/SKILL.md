@@ -14,8 +14,6 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 5. [LOAD IF NOT ACTIVE] `ai-development-guide` — outcome boundary and repair discipline
 6. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
-
 **Context**: Dedicated to the design phase.
 
 ## Orchestrator Definition
@@ -125,7 +123,7 @@ Route the result before consistency verification:
 - `rejected`: apply Orchestrator Escalation Resolution. Continue after an evidence-based self-resolution; ask the user only when that procedure reaches a user-decision condition
 
 ### Step 7: Consistency Verification
-Invoke design-sync agent: "Verify consistency of the design document with other existing design documents and project constraints."
+Invoke design-sync agent: "source_design: [Design Doc path]. Check for conflicting implementation or verification guidance across Design Docs."
 
 **Note**: design-sync returns `sync_status: "SKIPPED"` when only 1 Design Doc exists. This is distinct from `NO_CONFLICTS` and MUST be reported as such to the user.
 

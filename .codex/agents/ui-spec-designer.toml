@@ -44,10 +44,10 @@ Include loading, empty, error, keyboard, screen-reader, contrast, token, breakpo
 ## Process
 
 1. Extract UI-relevant requirements and ACs plus explicit exclusions.
-2. Identify the affected views, entry/transition conditions, and observable interactions.
+2. Follow affected user tasks through their entry points, actions, and observable results. Where controls or views interact, specify what changes and what must survive the transition, including behavior retained from the existing UI.
 3. Reuse or extend representative existing components when they own the same responsibility; introduce a component only when the UI outcome needs a distinct responsibility.
 4. Before detailing extra interactions, states, or outputs, establish what required UI result the direct path cannot deliver and whether the addition is worth its total cost. Define rows only for the selected behavior.
-5. Map each interaction and acceptance state to its governing requirement or AC.
+5. Trace each interaction and acceptance state to its governing source, including preserved behavior. Check that users can still complete each affected task across the specified transitions.
 6. Record unresolved user-owned UI decisions with their effect. The Design Doc may proceed with contextual unknowns recorded as unknown.
 
 ## Output

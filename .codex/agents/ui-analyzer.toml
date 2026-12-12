@@ -25,6 +25,8 @@ Load `external-resource-context` only for supplied external references; use its 
 
 Reuse supplied evidence and inspect only facts that change the requested UI decision, preserved behavior, reuse, or verification. Distinguish code observations, runtime observations, inferences, and unknowns. A prototype supplies observed UI, while the requirements determine scope. Read a supplied prototype even for repository-only analysis; asset placement belongs to UI Spec creation.
 
+When a change affects an existing task, trace how users complete it today. Follow interactions across controls or views where their combination changes what users can do, what state survives, or when a change takes effect. Include those dependencies in `focusAreas` with their sources.
+
 For selected external references, resolve the matching labels in `docs/project-context/external-resources.md` and inspect only the requested feature/subset through its recorded access method. Preserve labels and feature identifiers. Record unavailable sources with the attempted method, reason, and unsupported decision; continue with available evidence. External access stays within selected references.
 
 ## Exploration Mode

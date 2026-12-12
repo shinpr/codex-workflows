@@ -262,14 +262,14 @@ PRD、ADR、UI Spec和Design Doc属于需要长期保存的项目文档，应当
 
 [Nautilus](https://github.com/shinpr/nautilus)用于验证产品想法并产出PRD，[linear-prism](https://github.com/shinpr/linear-prism)则把已批准的需求整理成可直接实施的Linear任务。[claude-code-workflows](https://github.com/shinpr/claude-code-workflows)在Claude Code中采用同样的方法，并可与codex-workflows安装在同一项目中。[outcome-doctor](https://github.com/shinpr/agent-clinic)通过Jev检查Codex的实现方案相对目标是否过度或不足，需要TypeSafe API密钥。
 
-### 想在这里用Astra？
+### 将 Astra 设为子代理的默认模型
 
-整个工作流都用Astra跑，用量很快就会见底。[codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook)是一个Codex插件，按子代理挑选模型，只在会改变结果的环节使用Astra。
+codex-workflows 自带的委派技能沿用 Codex 的模型设置。使用 [codex-subagent-playbook](https://github.com/shinpr/codex-subagent-playbook) v0.6.0 后，子代理默认使用 GPT-6.3 Astra。
 
 <details>
 <summary>设置（2步）</summary>
 
-主Codex会话使用Sol，或使用reasoning effort设为low的Astra。哪些子代理用Astra、哪些用更便宜的模型，由插件的技能决定；实现交给Luna。
+实现和审查的推理强度默认为 low，其他任务默认为 medium。紧急工作和事件响应一律默认使用 medium。
 
 **1. 安装插件**
 
@@ -300,8 +300,6 @@ enabled = false
 ```
 
 路径要写完整，这里不能用`~`或环境变量。
-
-工作流的使用方式不变。技能会在需要时加载，每个任务都用合适的模型执行。
 
 </details>
 

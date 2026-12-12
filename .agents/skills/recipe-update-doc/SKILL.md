@@ -13,8 +13,6 @@ Before loading required skills, use `wc -c` to size the files and set both `exec
 4. [LOAD IF NOT ACTIVE] `ai-development-guide` — outcome boundary and repair discipline
 5. [LOAD IF NOT ACTIVE] `reviewee-judgment` — review finding judgment
 
-**Invocation rule**: Start each named agent with `spawn_agent` and `fork_turns="none"`. When invoking the same named agent again within this flow, use `followup_task` on its existing instance with the inputs specified for the current invocation.
-
 **Context**: Dedicated to updating existing design documents.
 
 ## Orchestrator Definition
