@@ -12,7 +12,7 @@ Apply only rules relevant to the changed code and prefer repository configuratio
 ## React Boundaries
 
 - Match the repository's component, state, data-fetching, routing, styling, and test patterns.
-- Keep one authoritative owner for state and preserve unidirectional updates.
+- Give each state value one authoritative owner whose lifetime covers the behavior it governs, even when an operation outlasts its initiating view. Preserve unidirectional updates.
 - Place browser-only behavior behind the repository's client boundary when server/client components coexist.
 - Guard asynchronous effects against stale results and post-unmount updates using the repository's established mechanism.
 - Use class components only where the repository or framework requires them, such as an existing Error Boundary contract.

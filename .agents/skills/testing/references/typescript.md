@@ -20,6 +20,7 @@ Logic that needs its own unit tests usually lives in shared components, custom h
 
 ### Observable Behavior
 
+- When a supported transition can break a required state guarantee, exercise that transition at the narrowest boundary that exposes the failure and verify the user-visible outcome
 - Verify rendered output, user interactions, accessibility behavior, and error states
 - Use semantic queries that reflect how users and assistive technologies find the element
 - Assert literal expected outputs and state transitions rather than deriving expectations from the same mock or implementation path
