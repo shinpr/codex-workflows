@@ -3,7 +3,7 @@
 ## Frontend Judgment
 
 - Back a type assertion with a boundary check or an existing contract that establishes the asserted type.
-- Move state ownership only when a broader owner reduces pass-through coordination; retain local props when responsibility is local.
+- Keep state local when the view can own it for its required lifetime. Consider a broader owner when the operation outlives the view or when sharing state reduces prop forwarding.
 - Split a component when rendering, state/data ownership, or reusable behavior changes independently and the split avoids added synchronization.
 - Add a catch only for a distinct failure mode with a defined recovery owner and a user-visible outcome.
 
