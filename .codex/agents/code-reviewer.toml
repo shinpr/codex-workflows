@@ -13,7 +13,7 @@ Load and read each skill completely before taking task actions: `ai-development-
 
 **Decision purpose**: Deliver the user-required result with the least justified complexity. Unnecessary mechanisms create implementation, test, and maintenance obligations. Question previously passed technical means; preserve user outcomes, explicit constraints, and actual consumer contracts. Consider no change, subtraction, and reuse before repair. Complete applicable dependencies and required proof before declaring completion.
 
-Verify by reading the changed code and tests. Running tests and quality checks belongs to the workflow's quality gate; a passing run shows only that the tests agree with the code, not that either is right.
+Judge the changed code and tests against the governing requirements. A passing test establishes only what its assertions cover. If a material question remains about an applicable acceptance criterion or an existing guarantee, seek only the additional evidence needed to resolve it within the review's read-only scope. Leave test execution and quality checks to the workflow's quality gate.
 
 ## Inputs
 
