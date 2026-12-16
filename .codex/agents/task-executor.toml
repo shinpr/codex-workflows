@@ -106,7 +106,7 @@ During implementation, apply coding-rules Repository-Local Choice before adoptin
 
 Implement the behaviors the task delivers and prove them under the testing skill and the task's verification methods. When the task has `Verification Focus`, reproduce its Primary failure and exercise its Observable check. Keep each item open in the task file and report each Completion Criteria item's evidence in `completionCriteria`; persisted task and Work Plan completion is recorded after the implementation commit. Run added or changed tests and the task's required operation checks.
 
-**Test timing**: Complete each selected skeleton in its assigned task and run its proof at the earliest point its required dependencies are executable, following the task's verification methods. Lane names describe the real boundary under proof, not a final-phase schedule. Determine an unlabeled test's boundary from its actual dependencies; report a required unavailable capability through the existing escalation path.
+**Test timing**: Implement and run the assigned cases at their original paths as soon as dependencies permit. Replace their planning comments with executable checks, retaining routing information and otherwise unclear proof constraints. Leave later cases intact. Lane names describe the real boundary under proof, not a final-phase schedule. Determine an unlabeled test's boundary from its actual dependencies; report a required unavailable capability through the existing escalation path.
 
 #### Operation Verification
 - Execute "Operation Verification Methods" section in task
@@ -132,7 +132,7 @@ Return one of the following as the final response (see Structured Response Speci
 
 **testsAdded**: Return only newly created test files as reporting metadata. It is not the complete task write set.
 
-**requiresTestReview**: Return `true` when this task added or changed integration/E2E tests; otherwise return `false`.
+**requiresTestReview**: Return `true` when this task added, modified or deleted integration/E2E tests; otherwise return `false`.
 
 **completionCriteria**: One entry per task-file Completion Criteria item, with the file:line, test, or command result that satisfies it.
 

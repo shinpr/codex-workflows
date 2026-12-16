@@ -35,7 +35,7 @@ Each phase groups work that reaches a shared observable verification point. Keep
   - **Source**: [every directly constraining Design Doc, ADR, or UI Spec path and section; AC IDs]
   - **Scope**: [responsibility, component, or expected files]
   - **Depends on**: none | [task IDs]
-  - **Verification**: [Governing verification method or repository command]
+  - **Verification**: [Method or command and any assigned cases at their original paths]
   - **Primary failure**: [optional: most material false-green state]
   - **Observable check**: [optional: smallest check that detects the primary failure]
 
@@ -51,7 +51,7 @@ Each phase groups work that reaches a shared observable verification point. Keep
   - **Source**: [every directly constraining Design Doc, ADR, or UI Spec path and section; AC IDs]
   - **Scope**: [responsibility, component, or expected files]
   - **Depends on**: [task IDs]
-  - **Verification**: [Governing verification method or repository command]
+  - **Verification**: [Method or command and any assigned cases at their original paths]
   - **Primary failure**: [optional]
   - **Observable check**: [optional]
 
@@ -66,6 +66,6 @@ Each phase groups work that reaches a shared observable verification point. Keep
 - [ ] Every task produces a repository implementation outcome required by the Design Doc
 - [ ] Dependencies permit execution in the listed order
 - [ ] Task order exposes the first vertical slice's representative acceptance criteria at the earliest dependency-valid verification point
-- [ ] Each supplied test skeleton path is assigned unchanged to the earliest task where its real boundary becomes executable
+- [ ] Each pending case runs at its original path in the first task with the required dependencies
 - [ ] Verification is executable from repository artifacts or the task's own output
 - [ ] Task verification passes and the cited acceptance criteria are satisfied

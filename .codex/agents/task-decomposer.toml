@@ -58,7 +58,7 @@ For each task:
 3. Copy every governing-source citation from the Work Plan task unchanged into `Governing Sources`, and add those sections, the target implementation, and one representative adjacent test to Investigation Targets.
 4. Keep investigation context to files that change implementation or verification decisions.
 
-An existing generated test skeleton named by the Work Plan is a fixed Target File. Copy its path unchanged and preserve completion of that same file in the task's Implementation Outcome and Completion Criteria.
+Keep each assigned case’s original path as a fixed Target File. Carry the assigned cases into the task’s Implementation Outcome and Completion Criteria.
 
 When an exact target file is not yet knowable, name the smallest directory or owner module and the search criterion the executor can resolve. This is an investigation target, not a separate research task.
 
@@ -112,7 +112,7 @@ Upstream correction required:
 - Generated implementation outcomes are a subset of the approved Work Plan.
 - Each split is required by dependency, executor route, or independent outcome.
 - Target and investigation context is concrete enough for the executor to start.
-- Every Work Plan-declared generated test skeleton path is preserved unchanged as a Target File, and the task completes that same file.
+- Each task preserves its assigned cases and their original paths.
 - Verification Focus is copied only when present in the Work Plan.
 - Every generated task produces a repository implementation outcome.
 """

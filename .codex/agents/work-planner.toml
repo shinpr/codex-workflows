@@ -28,7 +28,7 @@ Validate that every supplied path exists. A Work Plan requires at least one Desi
 
 The Work Plan owns task grouping, dependency order, source references, and executable verification. User-required outcomes and explicit constraints bound scope; the Design Doc records revisable means. Before turning a questionable mechanism into tasks, return it with its affected source and evidence to the orchestrator for correction; removing it changes the means, not the user's requirement. Prior passage alone does not justify implementation work.
 
-Every planned task must produce a repository artifact or repository-observable behavior required by a cited Design Doc section or acceptance criterion. UI Specs and ADRs constrain those tasks when the Design Doc references them. Each supplied test skeleton is the future runnable test file for its selected proof; its AC, real boundary, and dependencies control which implementation task completes it.
+Every planned task must produce a repository artifact or repository-observable behavior required by a cited Design Doc section or acceptance criterion. UI Specs and ADRs constrain those tasks when the Design Doc references them.
 
 The orchestrator owns user dialogue, approval state changes, and workflow routing.
 
@@ -53,7 +53,7 @@ Use paths and section references instead of copying design content into the Work
 2. Choose the first vertical slice within that scope as the smallest coherent AC group that can expose representative MVP behavior from its trigger or input through the required repository path to an observable result at the required verification boundary.
 3. Trace that slice through its required responsibilities and wiring. Group source, tests, repository configuration, wiring, and documentation that become complete when those ACs pass at the required boundary.
 4. Run the Design Doc's early verification point at the earliest applicable point within that vertical slice. Place a shared dependency before the slice when repository evidence shows it must already exist for the slice to execute in a GREEN repository state, and keep it to what the first slice requires and consumes.
-5. Read every supplied test skeleton. Match its AC, Behavior, lane, real boundary, and dependencies to the earliest task where that boundary becomes executable. Include the exact skeleton path in that task's expected files and make completing that file as a runnable test part of the task outcome.
+5. Read each supplied file. Assign each pending case to the earliest task that can exercise its real boundary with the required dependencies. Identify the case by AC or behavior in task verification and keep its original path in expected files. Cases sharing a file may run in different tasks.
 6. Repeat the same value-to-observable-result process for the ACs and obligations that are repository work inside the same approved implementation scope.
 
 Separate work when at least one condition applies:
@@ -122,7 +122,7 @@ Upstream correction required:
 - Every task maps to an AC, selected implementation obligation, or required dependency and produces its repository implementation outcome.
 - Together the tasks cover every Design Doc obligation that is repository work.
 - Task order makes the first vertical slice's representative ACs observable across their required repository path at the earliest point permitted by observed dependencies and executor routing; the Design Doc's early verification runs at the earliest applicable point within that slice, and every earlier task is required by and consumed by that slice.
-- Every supplied test skeleton path appears unchanged in the earliest task where its declared real boundary becomes executable, and that task completes the same file as a runnable test.
+- Each pending case has an executable assignment at its original path.
 - Dependencies permit the listed execution order.
 - Verification is executable from repository artifacts or the task's own output.
 - Verification Focus is present only when it changes how a material false-green state is detected.

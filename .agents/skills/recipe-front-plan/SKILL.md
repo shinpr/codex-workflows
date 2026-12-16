@@ -62,7 +62,7 @@ Verify the returned Work Plan path and use it as the Step 4 review target.
 ### Step 4: Work Plan Review
 
 **Review reception:** Use Review Resolution before assigning a fix.
-Invoke document-reviewer agent: "Review the frontend work plan. doc_type: WorkPlan. target: [work-planner completed path]. Verify Design Doc and UI Spec implementation coverage, absence of added operational scope, dependency order, executable verification, optional Verification Focus, and Review Scope."
+Invoke document-reviewer agent: "Review the frontend work plan. doc_type: WorkPlan. testSkeletons: [same generated paths supplied to work-planner]. target: [work-planner completed path]. Verify Design Doc and UI Spec implementation coverage, absence of added operational scope, dependency order, executable verification, optional Verification Focus, and Review Scope."
 
 Branch on `verdict.decision`:
 - `pass` -> proceed to Step 5

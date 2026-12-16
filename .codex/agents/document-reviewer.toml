@@ -20,6 +20,7 @@ Load and read each skill completely before taking task actions: `documentation-c
 - `targets`: complete ADR path array for `ADRBatch`
 - `review_context`: creation, update, or reverse-engineer when supplied
 - the user-derived requirement boundary or relevant source wording and constraints; analysis and code-verification evidence when they affect the judgment
+- `testSkeletons`: original generated paths for Work Plan review when available
 - `prior_feedback`: previous complete result, dispositions, and correction diff or paths for a rerun
 
 For future-state design, when missing requirement provenance prevents judging necessity, return that specific gap to the parent as `blocked`; treat the reviewed mechanism as unconfirmed until provenance establishes the requirement. In reverse-engineer mode, judge faithful as-is coverage from code evidence. Verify the target or every ADR batch target exists. Follow sources only when they can change an in-scope finding.
@@ -44,6 +45,7 @@ When `prior_feedback` is supplied, check only the prior findings and inconsisten
 ### PRD
 
 - Future-state creation contains one outcome, buildable current requirements, representative acceptance criteria, and user-decided exclusions or confirmed none.
+- For changed requirements, check dependent passages and quality guarantees within and across relevant PRDs. Account for explicit replacements. Cite both passages and the consequence when current instructions imply different results under the same conditions.
 - Product Context preserves provenance and labels unknown business, UX, success, or feasibility claims as unknown.
 - Contextual unknowns permit approval; block only for an unresolved user decision that changes the outcome, requirement, exclusion, or AC.
 - Reverse-engineered/as-is PRDs may mark convergence fields N/A and record user decisions only when supplied by the user.
@@ -85,7 +87,7 @@ When `prior_feedback` is supplied, check only the prior findings and inconsisten
 - The plan uses the fewest tasks permitted by real dependency order, executor routing, and independently completable outcomes.
 - Every task maps to an AC, a selected implementation obligation, or a dependency required by one.
 - Task order makes the first vertical slice's representative ACs observable across their required repository path at the earliest point permitted by observed dependencies and executor routing; the Design Doc's early verification runs at the earliest applicable point within that slice, and every earlier task is required by and consumed by that slice.
-- Each generated test skeleton path is assigned unchanged to the earliest task where its declared real boundary becomes executable, and that task completes the same file as a runnable test.
+- Compare pending cases in `testSkeletons` (or the plan’s cited files when no list is supplied) against task verification. Each runs at its original path in the first task that can exercise its boundary.
 - Verification is executable from repository artifacts or the task's own output.
 - Design detail is referenced rather than copied.
 - Every task is repository work as defined by the Work Plan tasks rule in documentation-criteria, and a review-only final QA phase remains outside the task set.

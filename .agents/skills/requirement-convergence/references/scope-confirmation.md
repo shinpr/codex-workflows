@@ -1,10 +1,10 @@
 # Scope Confirmation
 
-Use only information that can change the user's requirement decision or the workflow route. Only explicit user selections enter **User-selected scope**. Keep repository observations and agent interpretations labeled under **Decision evidence**. Keep one question per convergence field below `ready` under **User decisions** until the user answers it.
+Use only information that can change the user's requirement decision or the workflow route. Only explicit user selections enter **User-selected scope**. Keep repository observations and agent interpretations labeled under **Decision evidence**. Group fields that depend on the same user decision into one question.
 
 ## User-selected scope
 
-State the requirements and exclusions already selected by the user.
+State the requirements and exclusions already selected by the user. When redesign scope affects the outcome, distinguish what must stay from what may change.
 
 ## Decision evidence
 
