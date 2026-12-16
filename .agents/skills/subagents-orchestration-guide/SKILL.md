@@ -57,7 +57,9 @@ During flow execution, compare a user addition with the outcome, requirements, a
 
 Preserve completed unaffected work on either route.
 
-**Requirement reopening after codebase analysis**: When the first codebase-analyzer result after requirement confirmation shows existing behavior that would serve a requirement's need if the requirement dropped behavior it adds on top, whichever field reports it, present each such requirement with that existing behavior, the added behavior, and its cost effect at one requirements stop before UI Spec, ADR, or Design Doc work, and let the user keep or change it. Apply the answer through Handling Requirement Changes and continue; later analyses do not reopen requirements this way. The user selected the requirements before any code was read, so that selection does not answer this question. Never leave such a requirement out because it can be built as specified, because existing behavior cannot be reused unchanged, or because a design choice not yet made would exclude that behavior: every later phase builds and reviews against the requirement without questioning it, so added behavior left out of this stop becomes implementation, verification, and maintenance cost that nothing downstream removes.
+**Requirement reopening after codebase analysis**: Check disputed scope against the user's words and applicable commitments. Have the owner correct unsupported assumptions even when written as ACs. Preserve the requested experience when evaluating reuse.
+
+If the first codebase analysis after confirmation shows existing behavior already delivers part of a requested capability and reveals a distinct ongoing cost for the rest that the user has not weighed, ask once before dependent work. Explain what works, what users would lose and what upkeep they would avoid. Apply the user's choice through Handling Requirement Changes. Otherwise keep the confirmed scope.
 
 ## Orchestration Principles
 
@@ -107,7 +109,7 @@ Use these stops when the active recipe reaches a user decision or authority not 
 |-------|------------|---------------------|
 | Requirements | After an entry recipe invokes requirement-analyzer | Converge fields below `ready`, then confirm requirements |
 | PRD | After document-reviewer completes PRD review | Confirm the required outcome and continue |
-| Requirement reopening | After the first codebase-analyzer result when it shows existing behavior that would serve a requirement's need without behavior the requirement adds on top | Keep or change each affected requirement |
+| Requirement reopening | When the first analysis after confirmation reveals the ongoing cost trade-off defined above | Keep or change each affected requirement |
 | UI Spec | After document-reviewer completes UI Spec review (frontend/fullstack) | Confirm the UI outcome and continue |
 | ADR | After document-reviewer completes the complete ADR-batch review (when ADRs were created) | Continue with the current technical choices |
 | Design | After design-sync completes consistency verification | Continue with the current design |
@@ -207,7 +209,7 @@ Update the orchestrator's retained user record with the new wording. When the ch
 Document generation agents invoked in `update` mode can update their existing target documents.
 
 - **Initial creation**: Create new document in create (default) mode
-- **On requirement change**: Edit existing document and add history in update mode
+- **On requirement change**: Update affected documents. Maintain versions and history only where the document template or project conventions require them.
 
 ## Basic Flow for Work Planning
 
@@ -249,7 +251,7 @@ implementation -> optional integration-test review -> quality-fixer -> commit
 
 Reviewer findings in this mode are candidates, not work orders; create repair work only from the Review Resolution `apply` set.
 
-For each task, record `diffBase`, run the routed executor, and inspect the resulting repository change. Add each execution or repair result to the Per-Task Change Set. Run integration-test-reviewer when `requiresTestReview` is true and changed integration/E2E paths exist, then resolve findings through Review Resolution. Run the routed quality-fixer with the accumulated `taskWriteSet` and the executor's operation-verification evidence. The quality fixer reruns task-specific verification when evidence is missing or its fixes can invalidate that evidence. On quality pass, add its changed paths to the set and commit the reconciled Per-Task Change Set. After the commit succeeds, mark the Task File's Completion Criteria that the executor's `completionCriteria` evidence satisfies and the corresponding Work Plan task and phase complete, then update the active execution plan. Repair `stub_detected` through the same implementation owner. Resolve blocked or unusable results through Orchestrator Escalation Resolution.
+For each task, record `diffBase`, run the routed executor, and inspect the resulting repository change. Add each execution or repair result to the Per-Task Change Set. Run integration-test-reviewer when `requiresTestReview` is true and the diff includes integration/E2E changes, including deletions, then resolve findings through Review Resolution. Run the routed quality-fixer with the accumulated `taskWriteSet` and the executor's operation-verification evidence. The quality fixer reruns task-specific verification when evidence is missing or its fixes can invalidate that evidence. On quality pass, add its changed paths to the set and commit the reconciled Per-Task Change Set. After the commit succeeds, mark the Task File's Completion Criteria that the executor's `completionCriteria` evidence satisfies and the corresponding Work Plan task and phase complete, then update the active execution plan. Repair `stub_detected` through the same implementation owner. Resolve blocked or unusable results through Orchestrator Escalation Resolution.
 
 ### Conditions for Stopping Autonomous Execution
 
@@ -314,9 +316,9 @@ The reviewer that reported a finding reruns it under Review Resolution. After ea
 | `technical-designer*` | ADR batch reviewer | complete ADR `paths[]` from the invocation |
 | `technical-designer*` | `code-verifier` | Design Doc path |
 | `code-verifier` | orchestrator Review Resolution, then technical designer or document reviewer | `apply` discrepancies for the author; declined reasons and resolved verification evidence for the next reviewer |
-| `task-executor*` | `integration-test-reviewer` | `diffBase`, changed integration/E2E paths, exact task file, and matching skeleton paths when available |
+| `task-executor*` | `integration-test-reviewer` | `diffBase`, changed integration/E2E paths including deletions, exact task file, and matching skeleton paths when available |
 | implementation task | `quality-fixer*` | exact task file, accumulated `taskWriteSet`, and operation-verification evidence |
-| `acceptance-test-generator` | `work-planner` | `artifacts[].path` |
+| `acceptance-test-generator` | `work-planner` and Work Plan `document-reviewer` | Same `artifacts[].path` as `testSkeletons`, including on revisions |
 | `work-planner` | `document-reviewer` | completed `path` |
 | `task-decomposer` | routed `task-executor*` | completed `taskFiles[]` |
 | Design Doc | `work-planner` | Design Doc path; work-planner reads only sections that control task outcome, order, or verification |

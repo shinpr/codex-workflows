@@ -117,7 +117,7 @@ Verify the returned Work Plan path and use it as the document-reviewer target.
 
 After work-planner creates or updates the plan, invoke document-reviewer:
 
-> "Review the fullstack work plan. doc_type: WorkPlan. target: [work plan path]. Verify Design Doc and UI Spec implementation coverage, repository-only scope, cross-layer dependency order, executable verification, optional Verification Focus, and Review Scope."
+> "Review the fullstack work plan. doc_type: WorkPlan. testSkeletons: [same generated paths supplied to work-planner]. target: [work plan path]. Verify Design Doc and UI Spec implementation coverage, repository-only scope, cross-layer dependency order, executable verification, optional Verification Focus, and Review Scope."
 
 On `needs_revision`, apply Review Resolution with work-planner and review the updated plan. Route governing-source contradictions through Orchestrator Escalation Resolution. After WorkPlan review passes, apply Work Plan Authorization: use existing user authorization or obtain it when absent, and record the user's instruction and scope in Implementation Authorization.
 

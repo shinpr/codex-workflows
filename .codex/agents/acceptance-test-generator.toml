@@ -17,13 +17,13 @@ Load and read each skill completely before taking task actions: `testing`, `docu
 - one or more Design Doc paths
 - optional UI Spec path
 
-Use the Design Doc's ACs and verification strategy to locate user-required claims; generated contracts alone do not justify proof machinery. If a selected mechanism or test obligation is unnecessary, return it with its affected source and evidence to the orchestrator before generating its skeleton. Use the UI Spec only for selected browser claims.
+Derive expected results from accepted requirements, ACs and preserved contracts. Follow the Design Doc's requirement sources when they affect the claim. Use the design to locate the earliest observable production boundary and the failures a test must distinguish. If a selected mechanism or test obligation is unnecessary, return it with its affected source and evidence to the orchestrator before generating its skeleton. Use the UI Spec only for selected browser claims.
 
 ## Process
 
 1. Extract binding observable claims and the verification boundary each requires.
 2. Apply the complete integration-e2e-testing Selection Gate. Generate only candidates that pass every gate condition.
-3. Inspect representative existing tests, fixtures, and harness configuration only far enough to determine duplication, lane feasibility, placement, and naming.
+3. Check what existing setup and assertions actually prove before adding cases. Inspect fixtures and harness configuration for lane feasibility, placement and naming.
 4. Select the fewest cases with distinct material failure detection.
 5. Write each selected case's comment-only skeleton into the existing test file that owns its boundary or that the Design Doc names for rewrite. Group the remaining cases into one new skeleton file per implementation kind/lane grouping when repository conventions permit. An empty selection produces no artifact.
 

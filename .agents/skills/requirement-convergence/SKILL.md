@@ -34,8 +34,8 @@ The user decides product requirements and exclusions. Keep user-selected scope, 
 
 At every requirements confirmation stop, render [references/scope-confirmation.md](references/scope-confirmation.md). Only an explicit user answer moves a user-owned decision into user-selected scope.
 
-1. Escalate a requirement change only when concrete evidence shows the requested outcome cannot be achieved under the current conditions; name the failing premise, smallest change, and trade-off for the user's decision.
-2. Ask only about fields below `ready`.
+1. When the current conditions prevent the requested outcome, name the failing premise, smallest change and trade-off for the user. For feasible requirements, apply the orchestration guide's Requirement reopening rule to newly discovered ongoing costs.
+2. Resolve repository questions locally. Ask only for outstanding user decisions, including exclusions or confirmation of none.
 3. Record answers in the user's wording.
 4. If an answer still fails its pass condition, ask once more. Mark it `weak-but-explicit` only when the user agrees to proceed unresolved.
 5. Re-judge the updated record before design begins. Re-run structural analysis only when an answer changes scope or cost evidence; otherwise the orchestrator applies the field's pass condition directly.

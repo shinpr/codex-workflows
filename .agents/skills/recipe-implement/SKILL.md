@@ -64,7 +64,7 @@ Apply subagents-orchestration-guide `Post-Implementation Review` to the actual r
 Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope.
 
 ### Test Information Communication
-Verify acceptance-test-generator artifact paths and pass them to work-planner.
+Pass verified acceptance-test-generator paths to both work-planner and the Work Plan reviewer.
 
 ## Completion Criteria
 
