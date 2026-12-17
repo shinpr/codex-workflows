@@ -33,7 +33,7 @@ Record only evidence that constrains an implementation or verification decision.
 |---|---|---|
 | Existing responsibility or representative pattern | [file:symbol] | [reuse, preserve, or replace] |
 | Applicable explicit/implicit standard | [rule/config/file] | [constraint] |
-| Repository quality mechanism | [command/config] | [applicable verification] |
+| Repository quality mechanism | [configuration or evidence source] | [applicable verification] |
 
 ## Design
 
@@ -53,7 +53,7 @@ Record only evidence that constrains an implementation or verification decision.
 
 ### Contracts, State, and Persistence (When Applicable)
 
-Include only changed or newly relied-upon boundaries.
+Include only boundaries the change modifies, newly relies on, or puts at risk. Omit this section when none apply.
 
 For each UI Spec display that depends on one of these boundaries, the contract must supply enough source data to render it. Reuse existing or derived values when sufficient; add a transported field only when the display cannot otherwise be rendered.
 
@@ -61,7 +61,7 @@ For each UI Spec display that depends on one of these boundaries, the contract m
 |---|---|---|---|---|
 | [caller → consumer, storage, message, route, file, etc.] | [contract] | [contract] | [observable behavior] | [preserved/change] |
 
-For a value crossing multiple serialization boundaries, add its actual propagation steps beneath the row. Omit this section when the change has no cross-boundary contract, state, or persistence effect.
+For a value crossing multiple serialization boundaries, add its actual propagation steps beneath the row.
 
 ### Security Boundary (When Applicable)
 
@@ -73,11 +73,13 @@ For a value crossing multiple serialization boundaries, add its actual propagati
 
 ## Verification Strategy
 
-| Claim / AC | Level | Repository command or operation | Observable pass condition |
-|---|---|---|---|
-| [behavior or contract] | [L1/L2/L3] | [existing command / task-created operation] | [result proving the claim] |
+Describe how to prove each claim. Include an exact command only when its invocation is design evidence or part of the contract under test. The Work Plan assigns executable checks to tasks.
 
-- Early verification point: [first task and proof]
+| Claim / AC | Level | Verification method or operation | Observable pass condition |
+|---|---|---|---|
+| [behavior or contract] | [L1/L2/L3] | [how to exercise the boundary] | [result proving the claim] |
+
+- Early verification point: [claim to verify first, its observable pass condition or a reference to the row above, and any prerequisites]
 - Data/persistence boundary: [real boundary used or N/A]
 - Existing observable-output comparison: [representative input and comparison method when behavior, external contract, or persisted shape changes; otherwise omit]
 
