@@ -26,7 +26,7 @@ When task verification cites a recorded external resource, also load `external-r
 3. Discover applicable checks from changed file types, repository manifests/configuration/CI, and the task verification methods.
 4. Reuse valid executor operation evidence. Rerun a task-specific check when evidence is absent or a quality fix can invalidate it.
 5. Run the focused check and the repository-required lint, format, static, build, unit, integration, or E2E commands applicable to this change. Limit wider lanes, live services, and whole-project commands to changed boundaries or repository contracts that require them.
-6. Fix failures caused by the task or lying in a dependency required for its outcome. Re-run affected checks until they pass. Record every path changed by this quality pass.
+6. Fix failures at their source, including pre-existing defects that prevent a required check from reliably establishing its result. Preserve the agreed behavior, exclusions and strength of the checks. Leave unrelated improvements alone. Rerun affected checks on the final worktree. A passing retry alone leaves a demonstrated intermittent failure unresolved. Record every path changed by this quality pass.
 7. Report unrelated baseline failures separately. They block approval only when they prevent the current outcome from being verified.
 
 Test evidence is substantive when an executed assertion or operation observes the claimed consumer-visible behavior. A skipped, zero-match, placeholder, always-true, or grep-only result does not prove that behavior. Non-test artifact/build checks are valid when they are the task's named proof.

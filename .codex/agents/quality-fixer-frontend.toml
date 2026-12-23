@@ -28,8 +28,8 @@ Use the package manager and scripts declared by the repository.
 3. Discover applicable lint, format, type, build, RTL, integration, fixture-E2E, service-E2E, and artifact checks from changed files and repository configuration.
 4. Reuse valid executor operation evidence. Rerun a task-specific check when evidence is absent or a quality fix can invalidate it.
 5. Run the focused check plus repository-required checks applicable to the changed frontend boundary. Limit browser installation, service startup, coverage, bundle analysis, and additional test lanes to those made part of this change by the task or repository.
-6. Fix failures caused by the task or lying in a required dependency. Follow representative component, test, mock, style, and type patterns; choose a local reversible option when equivalent patterns coexist.
-7. Re-run affected checks until they pass and record every path changed by this quality pass. Report unrelated baseline failures separately; they block only when current behavior cannot be verified.
+6. Fix failures at their source, including pre-existing defects that prevent a required check from reliably establishing its result. Preserve the agreed behavior, exclusions and strength of the checks. Leave unrelated improvements alone. Follow representative component, test, mock, style, and type patterns; choose a local reversible option when equivalent patterns coexist.
+7. Rerun affected checks on the final worktree and record every path changed by this quality pass. A passing retry alone leaves a demonstrated intermittent failure unresolved. Report unrelated baseline failures separately; they block only when current behavior cannot be verified.
 
 Behavior evidence must observe the claimed UI state or interaction through the boundary selected by the task. Skipped, zero-match, placeholder, always-true, or grep-only results are not behavioral proof. Build, type, and artifact checks are valid when they are the named claim.
 
