@@ -97,7 +97,7 @@ flowchart LR
     D --> E[Plan dependent work]
     E --> F[Authorize implementation]
     F --> H[Per task: implement, verify, quality-check, commit]
-    H --> K[Independent code and security review]
+    H --> K[Independent review of the completed change]
     K -->|Correction| H
     K -->|Requirement or major design changed| B
     K -->|Passed| L[Complete]
@@ -115,7 +115,9 @@ Once implementation is authorized, the main session runs the tasks, focused veri
 $recipe-implement Lite mode. Add a sortable table to the reports page
 ```
 
-Ask for lite mode in the request to any recipe. The phases and approval stops stay the same, but Codex runs fewer checks: Design Docs are not checked against the repository or against each other, and the security review is skipped. Repository checks run once after the last task instead of before every commit, and the final code review still runs. Lite mode stays on for the rest of the session until you ask Codex to drop it.
+Ask for lite mode in the request to any recipe. The phases and approval stops stay the same, but Codex runs fewer checks: Design Docs are not checked against the repository or against each other. Lite mode skips the security review and, for planned work, the independent check for features or design choices that go beyond what users need.
+
+Repository checks run once after the last task instead of before every commit, and the final code review still runs. Lite mode stays on for the rest of the session until you ask Codex to drop it.
 
 ---
 

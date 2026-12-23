@@ -69,7 +69,7 @@ For a value crossing multiple serialization boundaries, add its actual propagati
 
 ### Repository-Owned Migration, Flag, or Deployment Behavior (When Applicable)
 
-[Schema cutover, compatibility path, feature-flag behavior, or checked-in deployment configuration that changes implementation or an AC. Exclude release execution, production access, external account setup, and organizational approval.]
+[Schema cutover, compatibility path, feature-flag behavior, or checked-in deployment configuration that changes implementation or an AC. For upgrades, describe how the changed code handles records, files and configuration written by the previous version, and work in progress at the upgrade. Where compatibility depends on a transition condition, explain what existing evidence or repository change ensures that condition holds. Exclude release execution, production access, external account setup, and organizational approval.]
 
 ## Verification Strategy
 

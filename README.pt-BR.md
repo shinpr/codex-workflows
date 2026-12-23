@@ -97,7 +97,7 @@ flowchart LR
     D --> E[Planejar trabalhos dependentes]
     E --> F[Autorizar a implementação]
     F --> H[Por tarefa: implementar, verificar, checar qualidade e fazer commit]
-    H --> K[Revisão independente de código e segurança]
+    H --> K[Revisão independente da mudança completa]
     K -->|Correção| H
     K -->|Requisito ou design principal mudou| B
     K -->|Aprovado| L[Concluído]
@@ -115,7 +115,9 @@ Depois que a implementação é autorizada, a sessão principal executa as taref
 $recipe-implement Modo lite. Adicione uma tabela ordenável à página de relatórios
 ```
 
-Peça o modo lite ao invocar qualquer fluxo. As fases e os pontos de aprovação continuam os mesmos, mas o Codex executa menos checagens: os Design Docs não são comparados com o repositório nem entre si, e a revisão de segurança é omitida. As checagens do repositório rodam uma única vez depois da última tarefa, em vez de antes de cada commit, e a revisão final do código continua sendo feita. O modo lite fica ativo pelo resto da sessão, até você pedir ao Codex para desativá-lo.
+Peça o modo lite ao invocar qualquer fluxo. As fases e os pontos de aprovação continuam os mesmos, mas o Codex executa menos checagens: os Design Docs não são comparados com o repositório nem entre si. O Codex pula a revisão de segurança. Nas mudanças com Work Plan, também deixa de avaliar em separado se as funcionalidades ou as decisões de design vão além do que os usuários precisam.
+
+As checagens do repositório rodam uma única vez depois da última tarefa, em vez de antes de cada commit, e a revisão final do código continua sendo feita. O modo lite fica ativo pelo resto da sessão, até você pedir ao Codex para desativá-lo.
 
 ---
 

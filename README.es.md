@@ -97,7 +97,7 @@ flowchart LR
     D --> E[Planificar el trabajo dependiente]
     E --> F[Autorizar la implementación]
     F --> H[Por tarea: implementar, verificar, comprobar calidad y hacer commit]
-    H --> K[Revisión independiente de código y seguridad]
+    H --> K[Revisión independiente del cambio completo]
     K -->|Corrección| H
     K -->|Cambian los requisitos o el diseño principal| B
     K -->|Aprobado| L[Finalizado]
@@ -115,7 +115,9 @@ Una vez autorizada la implementación, la sesión principal ejecuta las tareas, 
 $recipe-implement Modo ligero. Añade una tabla ordenable a la página de informes
 ```
 
-Pide el modo ligero en la petición de cualquier flujo. Las fases y los puntos de aprobación no cambian, pero Codex ejecuta menos controles: los Design Docs no se contrastan con el repositorio ni entre sí, y se omite la revisión de seguridad. Los controles del repositorio se ejecutan una sola vez después de la última tarea, en lugar de antes de cada commit, y la revisión final del código se mantiene. El modo ligero sigue activo durante el resto de la sesión hasta que le pidas a Codex que lo desactive.
+Pide el modo ligero en la petición de cualquier flujo. Las fases y los puntos de aprobación no cambian, pero Codex ejecuta menos controles: los Design Docs no se contrastan con el repositorio ni entre sí. Se omite la revisión de seguridad. En los cambios con un Work Plan, tampoco se comprueba por separado si las funcionalidades o las decisiones de diseño van más allá de lo que necesitan los usuarios.
+
+Los controles del repositorio se ejecutan una sola vez después de la última tarea, en lugar de antes de cada commit, y la revisión final del código se mantiene. El modo ligero sigue activo durante el resto de la sesión hasta que le pidas a Codex que lo desactive.
 
 ---
 

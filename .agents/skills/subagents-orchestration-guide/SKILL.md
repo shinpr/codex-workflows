@@ -279,6 +279,7 @@ Use the task loop defined in the autonomous execution diagram above. The canonic
 | Reviewer | Pass | Requires disposition | Blocked |
 |----------|------|------|---------|
 | code-reviewer | `verdict` is `pass` | `verdict` is `needs-improvement` or `needs-redesign` | `verdict` is `blocked` |
+| scope-reviewer | `verdict` is `pass` | `verdict` is `needs-improvement` or `needs-redesign` | `verdict` is `blocked` |
 | security-reviewer | `status` is `pass` (legacy `approved`) | `status` is `needs_revision` | `status` is `blocked` |
 
 #### Review Units
@@ -287,11 +288,13 @@ One code-reviewer cannot judge every file of a large change at the same depth, s
 
 Invoke one code-reviewer per unit with the governing Design Docs, the unit's `implementationFiles`, the Work Plan path, and the unit's tasks as task scope. A Small flow has one code-reviewer with its active task file as the governing source. security-reviewer reviews the complete change once with the same governing sources; the Small path passes its active task file as `type: task-file`. Mechanical repository checks remain owned by the quality-fixer in each implementation or review-fix task cycle.
 
+For Medium and Large implementation workflows in Normal Mode, including fullstack and resumed builds, run one scope-reviewer alongside the initial reviewers for the entire change. Pass the original request and subsequent user decisions verbatim as `requirements_verbatim` when available, the Work Plan and governing sources including applicable PRDs and Design Docs as `governingDocuments`, and the union of all units’ changed paths or diff ranges across layers as `implementationFiles`. For resumed work without the original wording, use the approved sources. Retain the assessment across corrections and replanning.
+
 Apply Review Resolution to reviewer findings. Apply a security-reviewer finding only when leaving it unresolved would violate an explicit governing requirement or repository rule, or leave a concrete material security failure in the actual reachable trust model. The violated requirement, rule, or failure defines implementation scope.
 
 #### Reruns
 
-The reviewer that reported a finding reruns it under Review Resolution. After each correction, also compare its actual diff with the scope of every other passed review, because a shared contract corrected for one unit's finding can invalidate another unit's pass. A code-reviewer's scope is its `implementationFiles`, the ACs or requirements its task scope or governing source makes applicable, and the contracts those files provide or consume; security-reviewer's scope is the trust boundaries the complete change touches. Rerun a reviewer whose scope the diff changes in behavior, contract, or proof, with its previous result and that diff as `prior_feedback`, and retain every other passed result; a correction that touches the same file without changing that behavior, contract, or proof reopens nothing.
+Code and security reviewers recheck their own findings under Review Resolution. The scope-reviewer runs once. Verify accepted scope corrections against the resulting diff and applicable checks. After each correction, also compare its actual diff with the scope of every other passed review, because a shared contract corrected for one unit's finding can invalidate another unit's pass. A code-reviewer's scope is its `implementationFiles`, the ACs or requirements its task scope or governing source makes applicable, and the contracts those files provide or consume; security-reviewer's scope is the trust boundaries the complete change touches. Rerun a code-reviewer or security-reviewer whose scope the diff changes in behavior, contract, or proof, with its previous result and that diff as `prior_feedback`, and retain every other passed result; a correction that touches the same file without changing that behavior, contract, or proof reopens nothing.
 
 ## Main Orchestrator Roles
 
