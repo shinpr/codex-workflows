@@ -262,7 +262,7 @@ También se incluyen referencias para TypeScript de frontend web, incluidas apli
 
 ## Ecosistema
 
-[Nautilus](https://github.com/shinpr/nautilus) valida ideas de producto y convierte los resultados en un PRD, mientras que [linear-prism](https://github.com/shinpr/linear-prism) convierte requisitos aprobados en incidencias de Linear listas para implementar. [claude-code-workflows](https://github.com/shinpr/claude-code-workflows) aplica el mismo enfoque a Claude Code y puede instalarse junto con codex-workflows. [outcome-doctor](https://github.com/shinpr/agent-clinic) usa Jev para comprobar si el enfoque de implementación de Codex se queda corto o se pasa respecto al objetivo, y necesita una clave de API de TypeSafe.
+[Nautilus](https://github.com/shinpr/nautilus) valida ideas de producto y convierte los resultados en un PRD, mientras que [linear-prism](https://github.com/shinpr/linear-prism) convierte requisitos aprobados en incidencias de Linear listas para implementar. [claude-code-workflows](https://github.com/shinpr/claude-code-workflows) aplica el mismo enfoque a Claude Code y puede instalarse junto con codex-workflows. [outcome-doctor](https://github.com/shinpr/agent-clinic) usa Jev para comprobar si el enfoque de implementación de Codex se queda corto o se pasa respecto al objetivo, y necesita una clave de API de TypeSafe. [Undrift](https://github.com/shinpr/undrift) sustituye las instrucciones predeterminadas de Codex para que se guíe por tus objetivos al elegir un enfoque y comprobar el resultado.
 
 ### Usar Astra por defecto para los subagentes
 

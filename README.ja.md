@@ -262,7 +262,7 @@ Webフロントエンドで使うTypeScript向けには、Reactアプリケー�
 
 ## エコシステム
 
-[Nautilus](https://github.com/shinpr/nautilus)はプロダクトのアイデアを検証してPRDにまとめ、[linear-prism](https://github.com/shinpr/linear-prism)は承認済みの要件を実装可能なLinearのissueへ整理します。[claude-code-workflows](https://github.com/shinpr/claude-code-workflows)は同じアプローチをClaude Code向けに提供し、codex-workflowsと同じプロジェクトにインストールできます。[outcome-doctor](https://github.com/shinpr/agent-clinic)は、Codexの実装方針が目的に対して過不足ないかをJevで検査します。TypeSafeのAPIキーが必要です。
+[Nautilus](https://github.com/shinpr/nautilus)はプロダクトのアイデアを検証してPRDにまとめ、[linear-prism](https://github.com/shinpr/linear-prism)は承認済みの要件を実装可能なLinearのissueへ整理します。[claude-code-workflows](https://github.com/shinpr/claude-code-workflows)は同じアプローチをClaude Code向けに提供し、codex-workflowsと同じプロジェクトにインストールできます。[outcome-doctor](https://github.com/shinpr/agent-clinic)は、Codexの実装方針が目的に対して過不足ないかをJevで検査します。TypeSafeのAPIキーが必要です。[Undrift](https://github.com/shinpr/undrift)はCodexの既定の指示を置き換え、ユーザーの目的に沿って実装方針を選び、結果を検証するよう促します。
 
 ### サブエージェントの既定モデルをAstraにする場合
 
