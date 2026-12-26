@@ -262,7 +262,7 @@ React 애플리케이션을 포함한 웹 프런트엔드 TypeScript용 참고 �
 
 ## 에코시스템
 
-[Nautilus](https://github.com/shinpr/nautilus)는 제품 아이디어를 검증해 PRD로 만들고, [linear-prism](https://github.com/shinpr/linear-prism)은 승인된 요구사항을 바로 구현할 수 있는 Linear 이슈로 정리합니다. [claude-code-workflows](https://github.com/shinpr/claude-code-workflows)는 같은 접근 방식을 Claude Code에 적용하며 codex-workflows와 같은 프로젝트에 설치할 수 있습니다. [outcome-doctor](https://github.com/shinpr/agent-clinic)는 Codex의 구현 방침이 목적에 비해 과하거나 부족하지 않은지 Jev로 검사합니다. TypeSafe API 키가 필요합니다.
+[Nautilus](https://github.com/shinpr/nautilus)는 제품 아이디어를 검증해 PRD로 만들고, [linear-prism](https://github.com/shinpr/linear-prism)은 승인된 요구사항을 바로 구현할 수 있는 Linear 이슈로 정리합니다. [claude-code-workflows](https://github.com/shinpr/claude-code-workflows)는 같은 접근 방식을 Claude Code에 적용하며 codex-workflows와 같은 프로젝트에 설치할 수 있습니다. [outcome-doctor](https://github.com/shinpr/agent-clinic)는 Codex의 구현 방침이 목적에 비해 과하거나 부족하지 않은지 Jev로 검사합니다. TypeSafe API 키가 필요합니다. [Undrift](https://github.com/shinpr/undrift)는 Codex의 기본 지침을 교체해 사용자의 목표에 맞춰 구현 방식을 선택하고 결과를 검증하도록 합니다.
 
 ### 하위 에이전트의 기본 모델을 Astra로 설정하기
 
