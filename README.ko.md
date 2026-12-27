@@ -146,6 +146,16 @@ npx codex-workflows install --user
 
 스킬은 `$CODEX_HOME/skills/`에, 에이전트는 `$CODEX_HOME/agents/`에 설치됩니다. `CODEX_HOME`이 없으면 기본값은 `~/.codex`입니다.
 
+### 기초 스킬만 설치하기
+
+기존 개발 방식을 그대로 쓰려면 [기초 스킬 8개](#포함된-가이드)만 설치하세요. Codex가 수정 범위를 정하고 필요한 테스트를 고르는 데 활용합니다. 레시피와 사용자 정의 에이전트는 설치되지 않습니다.
+
+```bash
+npx codex-workflows install --guidance-only
+```
+
+업데이트해도 선택한 구성은 유지됩니다. 기초 스킬만 남기려면 `npx codex-workflows update --guidance-only`를, 전체 구성으로 돌아가려면 `npx codex-workflows update --full`을 실행하세요. 사용자 수준으로 설치했다면 `--user`를 붙입니다.
+
 ### 에이전트 사용자 정의
 
 에이전트 정의는 일반 TOML 파일입니다. 프로젝트 수준 설치에서는 `.codex/agents/`의 파일을, 사용자 수준 설치에서는 `$CODEX_HOME/agents/`의 파일을 수정하세요. `model`, `sandbox_mode`, `developer_instructions`를 변경할 수 있습니다. 수정한 파일은 아래 설명처럼 업데이트 시에도 보존됩니다.
@@ -239,18 +249,21 @@ PRD, ADR, UI Spec, Design Doc은 장기 프로젝트 문서이므로 커밋해�
 <details>
 <summary>기초 스킬 보기</summary>
 
-| 스킬 | 제공하는 내용 |
+| 두 구성에 모두 포함된 스킬 | 제공하는 내용 |
 |------|---------------|
 | `coding-rules` | 코드 품질, 함수 설계, 오류 처리, 리팩터링 |
 | `testing` | 변경에 필요한 테스트 선택, 동작마다 한 번만 하는 증명, 관찰 가능한 검증 방법 선택, 테스트 무결성, 저장소 필수 검증 |
 | `ai-development-guide` | 근거 기반 근본 원인, 적정한 영향 분석, 적용 가능한 품질 보증 |
 | `reviewee-judgment` | 리뷰 의견을 수정 작업으로 만들기 전의 근거 기반 판단 |
 | `documentation-criteria` | 문서 작성 규칙과 템플릿(PRD, ADR, Design Doc, Work Plan) |
-| `requirement-convergence` | 설계 전 결과, 요구사항 계층, 사용자 결정 제외 사항, 대략적 비용 정리 |
 | `implementation-approach` | 직접 MVP, 근거 있는 확장, 축소, 분할, 검증 경계 |
 | `integration-e2e-testing` | 승인된 동작을 관찰되는 지점에서 증명하는 통합/E2E 테스트를 선택하고 설계 |
-| `external-resource-context` | 현재 결정에 필요한 외부 근거 하나만 선별해 확인 |
 | `llm-friendly-context` | 후속 에이전트를 위한 명확한 프롬프트, 인수인계, 산출물, Task File, 리뷰 의견 |
+
+| 전체 설치에만 포함된 스킬 | 제공하는 내용 |
+|------|---------------|
+| `requirement-convergence` | 설계 전 결과, 요구사항 계층, 사용자 결정 제외 사항, 대략적 비용 정리 |
+| `external-resource-context` | 현재 결정에 필요한 외부 근거 하나만 선별해 확인 |
 | `subagent-delegation` | 하위 에이전트에 작업 완료까지 맡기고, 판단이 필요할 때 상의 |
 | `subagents-orchestration-guide` | 다중 에이전트 조율, 워크플로 진행, 가이드에 따른 자율 실행 |
 

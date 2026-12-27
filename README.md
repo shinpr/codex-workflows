@@ -147,6 +147,16 @@ npx codex-workflows install --user
 This installs skills into `$CODEX_HOME/skills/` and agents into
 `$CODEX_HOME/agents/`. When `CODEX_HOME` is not set, it defaults to `~/.codex`.
 
+### Install guidance only
+
+Keep your own workflow and use [eight skills](#included-guidance) that help Codex decide what to change and how to test it. This installs no recipes or custom agents.
+
+```bash
+npx codex-workflows install --guidance-only
+```
+
+Updates keep your selection. Run `npx codex-workflows update --guidance-only` to switch to guidance only or `npx codex-workflows update --full` to restore the full installation. Add `--user` for a user-level installation.
+
 ### Customize agents
 
 Agent definitions are regular TOML files. For a project installation, edit files in `.codex/agents/`; for a user-level installation, edit files in `$CODEX_HOME/agents/`. You can change the `model`, `sandbox_mode`, or `developer_instructions`. Updates preserve files you have edited, as described below.
@@ -240,18 +250,21 @@ You don't need a recipe to benefit from these. Codex loads them in ordinary conv
 <details>
 <summary>View foundational skills</summary>
 
-| Skill | What it provides |
+| Skill (both installations) | What it provides |
 |-------|-----------------|
 | `coding-rules` | Code quality, function design, error handling, refactoring |
 | `testing` | Choosing the tests a change needs, proving each behavior once, observable proof, test integrity, and repository-required verification |
 | `ai-development-guide` | Evidence-backed root cause, proportionate impact analysis, and applicable quality assurance |
 | `reviewee-judgment` | Evidence-backed evaluation of received findings before they generate revision work |
 | `documentation-criteria` | Document creation rules and templates (PRD, ADR, Design Doc, Work Plan) |
-| `requirement-convergence` | Outcome, requirement layers, user-decided exclusions, and rough cost before design |
 | `implementation-approach` | Direct MVP, evidence-backed expansion, subtraction, slicing, and verification boundary |
 | `integration-e2e-testing` | Selecting and designing the integration/E2E tests that prove accepted behavior where it is observed |
-| `external-resource-context` | Focused resolution of one external evidence source required by a current decision |
 | `llm-friendly-context` | Clear prompts, handoffs, generated artifacts, task files, and review findings for downstream agents |
+
+| Skill (full installation only) | What it provides |
+|-------|-----------------|
+| `requirement-convergence` | Outcome, requirement layers, user-decided exclusions, and rough cost before design |
+| `external-resource-context` | Focused resolution of one external evidence source required by a current decision |
 | `subagent-delegation` | Letting subagents finish assigned work and ask for input when a decision is needed |
 | `subagents-orchestration-guide` | Multi-agent coordination, workflow flows, guided autonomous execution |
 

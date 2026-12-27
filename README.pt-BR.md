@@ -146,6 +146,16 @@ npx codex-workflows install --user
 
 As skills são instaladas em `$CODEX_HOME/skills/` e os agentes em `$CODEX_HOME/agents/`. Quando `CODEX_HOME` não está definido, o padrão é `~/.codex`.
 
+### Instalar só as skills fundamentais
+
+Você pode manter seu fluxo de trabalho e instalar só [estas oito skills](#orientações-incluídas). Elas ajudam o Codex a definir o escopo da mudança e escolher os testes necessários. Os fluxos e os agentes personalizados ficam de fora.
+
+```bash
+npx codex-workflows install --guidance-only
+```
+
+As atualizações mantêm sua escolha. Para ficar só com as skills, execute `npx codex-workflows update --guidance-only`. Para voltar à instalação completa, use `npx codex-workflows update --full`. Em uma instalação de usuário, acrescente `--user`.
+
 ### Personalizar agentes
 
 As definições dos agentes são arquivos TOML comuns. Em uma instalação de projeto, edite os arquivos em `.codex/agents/`; em uma instalação de usuário, edite os arquivos em `$CODEX_HOME/agents/`. É possível alterar `model`, `sandbox_mode` ou `developer_instructions`. Os arquivos editados são preservados nas atualizações, conforme explicado a seguir.
@@ -239,18 +249,21 @@ Não é preciso invocar um fluxo para aproveitar essas skills. O Codex também a
 <details>
 <summary>Ver skills fundamentais</summary>
 
-| Skill | O que oferece |
+| Skill (ambas as instalações) | O que oferece |
 |-------|---------------|
 | `coding-rules` | Qualidade de código, design de funções, tratamento de erros e refatoração |
 | `testing` | Escolha dos testes de que uma mudança precisa, cada comportamento comprovado uma só vez, escolha de verificações observáveis, integridade dos testes e verificações exigidas pelo repositório |
 | `ai-development-guide` | Causa raiz apoiada por evidências, análise de impacto proporcional ao escopo e garantia de qualidade aplicável |
 | `reviewee-judgment` | Avaliação baseada em evidências antes que observações de revisão virem trabalho |
 | `documentation-criteria` | Regras e modelos para PRD, ADR, Design Doc e Work Plan |
-| `requirement-convergence` | Resultado, camadas de requisitos, exclusões decididas pelo usuário e custo aproximado antes do design |
 | `implementation-approach` | MVP direto, expansão justificada, redução, divisão e limite de verificação |
 | `integration-e2e-testing` | Seleção e design dos testes de integração/E2E que comprovam o comportamento aceito onde ele é observado |
-| `external-resource-context` | Consulta direcionada a uma fonte externa necessária para a decisão atual |
 | `llm-friendly-context` | Contexto claro para os agentes que o usarão depois: prompts, repasses, artefatos gerados, Task Files e observações de revisão |
+
+| Skill (só na instalação completa) | O que oferece |
+|-------|---------------|
+| `requirement-convergence` | Resultado, camadas de requisitos, exclusões decididas pelo usuário e custo aproximado antes do design |
+| `external-resource-context` | Consulta direcionada a uma fonte externa necessária para a decisão atual |
 | `subagent-delegation` | Delegar o trabalho a subagentes até a conclusão, com consultas quando for preciso tomar uma decisão |
 | `subagents-orchestration-guide` | Coordenação de múltiplos agentes, condução dos fluxos e execução autônoma guiada |
 

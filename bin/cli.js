@@ -8,17 +8,28 @@ const path = require("path");
 const MANIFEST_FILE = ".codex-workflows-manifest.json";
 const UPDATE_HISTORY_FILE = "bin/update-history.json";
 const PRESERVED_DIRECTORY = ".codex-workflows-preserved";
+const SKILLS_SOURCE = ".agents/skills";
+const GUIDANCE_SKILLS = [
+  "ai-development-guide",
+  "coding-rules",
+  "documentation-criteria",
+  "implementation-approach",
+  "integration-e2e-testing",
+  "llm-friendly-context",
+  "reviewee-judgment",
+  "testing",
+];
 const PROJECT_COPY_MAPPINGS = [
   { source: ".agents", destination: ".agents" },
   { source: ".codex", destination: ".codex" },
 ];
 const USER_COPY_MAPPINGS = [
-  { source: ".agents/skills", destination: "skills" },
+  { source: SKILLS_SOURCE, destination: "skills" },
   { source: ".codex/agents", destination: "agents" },
 ];
 const COMMAND_OPTIONS = {
-  install: new Set(["--user"]),
-  update: new Set(["--dry-run", "--user"]),
+  install: new Set(["--user", "--guidance-only"]),
+  update: new Set(["--dry-run", "--user", "--guidance-only", "--full"]),
   status: new Set(["--user"]),
   uninstall: new Set(["--dry-run", "--user"]),
   "--version": new Set(),
@@ -46,9 +57,14 @@ function parseCommand(argv) {
     }
   }
 
+  if (args.includes("--guidance-only") && args.includes("--full")) {
+    throw new CliError("Choose either --guidance-only or --full.");
+  }
   return {
     command,
     dryRun: args.includes("--dry-run"),
+    profile: args.includes("--guidance-only") ? "guidance-only" :
+      args.includes("--full") ? "full" : undefined,
     scope: args.includes("--user") ? "user" : "project",
   };
 }
@@ -65,12 +81,24 @@ function resolveCodexHome() {
 function createInstallation({ scope, cwd, sourceDir }) {
   const targetDir = scope === "user" ? resolveCodexHome() : cwd;
   return {
-    copyMappings: scope === "user" ? USER_COPY_MAPPINGS : PROJECT_COPY_MAPPINGS,
+    roots: scope === "user" ? USER_COPY_MAPPINGS : PROJECT_COPY_MAPPINGS,
     manifestPath: path.join(targetDir, MANIFEST_FILE),
     scope,
     sourceDir,
     targetDir,
   };
+}
+
+function copyMappingsFor(installation, profile) {
+  if (profile === "full") return installation.roots;
+  if (profile !== "guidance-only") {
+    throw new CliError(`Unknown installation profile: ${profile}`, 2);
+  }
+  const skillsDir = resolveSourcePath(installation, SKILLS_SOURCE).manifestPath;
+  return GUIDANCE_SKILLS.map(name => ({
+    source: path.join(SKILLS_SOURCE, name),
+    destination: path.join(skillsDir, name),
+  }));
 }
 
 function getVersion(sourceDir) {
@@ -211,9 +239,9 @@ function collectRelativeFiles(directory, base = "") {
   return files;
 }
 
-function collectManagedFiles(installation) {
+function collectManagedFiles(installation, copyMappings) {
   const files = [];
-  for (const mapping of installation.copyMappings) {
+  for (const mapping of copyMappings) {
     const sourceRoot = path.join(installation.sourceDir, mapping.source);
     for (const relativePath of collectRelativeFiles(sourceRoot)) {
       files.push({
@@ -243,11 +271,12 @@ function readManifest(installation) {
   }
 }
 
-function writeManifest({ installation, fileHashes, version }) {
+function writeManifest({ installation, fileHashes, version, profile }) {
   const manifest = {
     version,
     installedAt: new Date().toISOString(),
     scope: installation.scope,
+    profile,
     files: fileHashes,
   };
   fs.mkdirSync(installation.targetDir, { recursive: true });
@@ -274,7 +303,7 @@ function assertNoUserConflicts(scope, files) {
   );
 }
 
-function install(installation) {
+function install(installation, profile = "full") {
   const existingManifest = readManifest(installation);
   if (existingManifest) {
     throw new CliError(
@@ -284,12 +313,13 @@ function install(installation) {
   }
 
   const version = getVersion(installation.sourceDir);
-  const files = collectManagedFiles(installation);
+  const copyMappings = copyMappingsFor(installation, profile);
+  const files = collectManagedFiles(installation, copyMappings);
   assertNoUserConflicts(installation.scope, files);
-  console.log(`Installing codex-workflows v${version} (${installation.scope})...\n`);
+  console.log(`Installing codex-workflows v${version} (${installation.scope}, ${profile})...\n`);
 
   let totalCopied = 0;
-  for (const mapping of installation.copyMappings) {
+  for (const mapping of copyMappings) {
     const source = path.join(installation.sourceDir, mapping.source);
     const destination = path.join(installation.targetDir, mapping.destination);
     const copied = copyDirRecursive(source, destination);
@@ -300,12 +330,12 @@ function install(installation) {
   const fileHashes = Object.fromEntries(
     files.map(file => [file.manifestPath, fileHash(file.destinationPath)])
   );
-  writeManifest({ installation, fileHashes, version });
+  writeManifest({ installation, fileHashes, version, profile });
   console.log(`\nDone. ${totalCopied} files installed.`);
 }
 
-function resolveHistoryPath(installation, sourcePath) {
-  for (const mapping of installation.copyMappings) {
+function resolveSourcePath(installation, sourcePath, mappings = installation.roots) {
+  for (const mapping of mappings) {
     const mappingSource = mapping.source.split(path.sep).join("/");
     if (sourcePath !== mappingSource && !sourcePath.startsWith(`${mappingSource}/`)) {
       continue;
@@ -325,7 +355,7 @@ function assertManagedManifestPath(installation, manifestPath) {
     throw new CliError(`Invalid managed path in ${MANIFEST_FILE}: ${manifestPath}`, 2);
   }
   const normalizedPath = path.normalize(manifestPath);
-  const managedRoots = installation.copyMappings.map(mapping => mapping.destination);
+  const managedRoots = installation.roots.map(mapping => mapping.destination);
   const managed = managedRoots.some(root => (
     normalizedPath === root || normalizedPath.startsWith(`${root}${path.sep}`)
   ));
@@ -340,14 +370,17 @@ function assertManagedManifestPath(installation, manifestPath) {
   }
 }
 
-function readInstalledState(installation, installedHashes) {
+function readInstalledState(installation, installedHashes, switchingProfile = false) {
   return new Map(Object.entries(installedHashes).map(([manifestPath, baselineHash]) => {
     assertManagedManifestPath(installation, manifestPath);
     const destinationPath = path.join(installation.targetDir, manifestPath);
     const exists = fs.existsSync(destinationPath);
+    const currentHash = exists ? fileHash(destinationPath) : null;
     return [manifestPath, {
       baselineHash,
-      currentHash: exists ? fileHash(destinationPath) : null,
+      currentHash,
+      // Old manifests lack hashes. Preserve unverifiable edits when switching profiles.
+      modified: baselineHash ? currentHash !== baselineHash : switchingProfile,
       destinationPath,
       exists,
     }];
@@ -365,8 +398,7 @@ function preservedPath(installation, version, manifestPath) {
 
 function addRetirementAction({ actions, entry, installation, manifestPath, version }) {
   if (!entry.exists) return;
-  const modified = entry.baselineHash && entry.currentHash !== entry.baselineHash;
-  if (modified) {
+  if (entry.modified) {
     const backupPath = preservedPath(installation, version, manifestPath);
     if (fs.existsSync(backupPath)) {
       throw new CliError(
@@ -405,74 +437,43 @@ function addUntrackedRetirementAction({ actions, installation, manifestPath, ver
   });
 }
 
-function planUpdate({ installation, installedHashes, version, files, changes }) {
+function planUpdate({
+  installation, state, version, files, changes, copyMappings, historyMappings,
+}) {
   const actions = [];
-  const state = readInstalledState(installation, installedHashes);
   const vacatedPaths = new Set();
 
   for (const change of changes) {
     for (const operation of change.operations) {
-      if (operation.type === "delete") {
-        const deleted = resolveHistoryPath(installation, operation.path);
-        if (!deleted) continue;
-        const entry = state.get(deleted.manifestPath);
-        if (entry) {
-          addRetirementAction({
-            actions,
-            entry,
-            installation,
-            manifestPath: deleted.manifestPath,
-            version,
-          });
-          state.delete(deleted.manifestPath);
-        } else {
-          addUntrackedRetirementAction({
-            actions,
-            installation,
-            manifestPath: deleted.manifestPath,
-            version,
-          });
-        }
-        vacatedPaths.add(deleted.destinationPath);
-        continue;
-      }
-
-      const source = resolveHistoryPath(installation, operation.from);
-      const destination = resolveHistoryPath(installation, operation.to);
-      if (!source && !destination) continue;
-
-      if (source && !destination) {
-        const entry = state.get(source.manifestPath);
-        if (entry) {
-          addRetirementAction({
-            actions,
-            entry,
-            installation,
-            manifestPath: source.manifestPath,
-            version,
-          });
-          state.delete(source.manifestPath);
-        } else {
-          addUntrackedRetirementAction({
-            actions,
-            installation,
-            manifestPath: source.manifestPath,
-            version,
-          });
-        }
-        vacatedPaths.add(source.destinationPath);
-        continue;
-      }
+      const sourcePath = operation.type === "delete" ? operation.path : operation.from;
+      const source = resolveSourcePath(installation, sourcePath);
       if (!source) continue;
-
       const entry = state.get(source.manifestPath);
       if (!entry) {
+        if (!resolveSourcePath(installation, sourcePath, historyMappings)) continue;
         addUntrackedRetirementAction({
           actions,
           installation,
           manifestPath: source.manifestPath,
           version,
         });
+        vacatedPaths.add(source.destinationPath);
+        continue;
+      }
+
+      // A move out of the selected profile retires the old file.
+      const destination = operation.type === "move"
+        ? resolveSourcePath(installation, operation.to, copyMappings)
+        : null;
+      if (!destination) {
+        addRetirementAction({
+          actions,
+          entry,
+          installation,
+          manifestPath: source.manifestPath,
+          version,
+        });
+        state.delete(source.manifestPath);
         vacatedPaths.add(source.destinationPath);
         continue;
       }
@@ -519,7 +520,7 @@ function planUpdate({ installation, installedHashes, version, files, changes }) 
         actions.push({ ...file, type: "add" });
       } else if (entry.currentHash === sourceHash) {
         actions.push({ ...file, type: "skip" });
-      } else if (entry.baselineHash && entry.currentHash !== entry.baselineHash) {
+      } else if (entry.modified) {
         actions.push({ ...file, type: "preserve" });
       } else {
         actions.push({ ...file, type: "update" });
@@ -551,7 +552,7 @@ function isInside(child, parent) {
 
 function managedRootFor(installation, manifestPath) {
   const destinationPath = path.join(installation.targetDir, manifestPath);
-  for (const mapping of installation.copyMappings) {
+  for (const mapping of installation.roots) {
     const root = path.join(installation.targetDir, mapping.destination);
     if (isInside(destinationPath, root)) return root;
   }
@@ -678,27 +679,37 @@ function executeUpdateActions(actions, dryRun, installation, files) {
   return counts;
 }
 
-function update(installation, dryRun) {
+function update(installation, dryRun, requestedProfile) {
   const manifest = readManifest(installation);
   if (!manifest) throw new CliError("codex-workflows is not installed. Run 'install' first.");
 
+  const installedProfile = manifest.profile ?? "full";
+  const profile = requestedProfile ?? installedProfile;
+  const copyMappings = copyMappingsFor(installation, profile);
+  // Only apply legacy cleanup to untracked paths covered by both profiles.
+  const historyMappings = installedProfile === "full"
+    ? copyMappings
+    : copyMappingsFor(installation, installedProfile);
   const installedHashes = Array.isArray(manifest.files)
     ? Object.fromEntries(manifest.files.map(file => [file, null]))
     : manifest.files;
   const version = getVersion(installation.sourceDir);
   const prefix = dryRun ? "[DRY RUN] " : "";
-  console.log(`${prefix}Updating codex-workflows v${manifest.version} → v${version}\n`);
+  console.log(`${prefix}Updating codex-workflows v${manifest.version} → v${version} (${profile})\n`);
 
-  const files = collectManagedFiles(installation);
+  const files = collectManagedFiles(installation, copyMappings);
   const changes = readUpdateHistory(installation.sourceDir, manifest.version, version);
-  const actions = planUpdate({ installation, installedHashes, version, files, changes });
+  const state = readInstalledState(installation, installedHashes, installedProfile !== profile);
+  const actions = planUpdate({
+    installation, state, version, files, changes, copyMappings, historyMappings,
+  });
   const counts = executeUpdateActions(actions, dryRun, installation, files);
 
   if (!dryRun) {
     const fileHashes = Object.fromEntries(
       files.map(file => [file.manifestPath, fileHash(file.sourcePath)])
     );
-    writeManifest({ installation, fileHashes, version });
+    writeManifest({ installation, fileHashes, version, profile });
   }
   printUpdateSummary(counts, dryRun);
 }
@@ -783,6 +794,7 @@ function status(installation) {
   console.log(`Version:   ${manifest.version}`);
   console.log(`Installed: ${manifest.installedAt}`);
   console.log(`Scope:     ${manifest.scope ?? installation.scope}`);
+  console.log(`Profile:   ${manifest.profile ?? "full"}`);
   console.log(`Files:     ${fileCount} managed`);
 }
 
@@ -791,14 +803,19 @@ function showHelp() {
 codex-workflows — Agentic coding skills & subagents for Codex CLI
 
 Usage:
-  npx codex-workflows install [--user]             Install skills and agents
-  npx codex-workflows update [--user]              Update managed files
-  npx codex-workflows update [--user] --dry-run    Preview changes without applying
+  npx codex-workflows install [--user] [--guidance-only]
+  npx codex-workflows update [--user] [--guidance-only | --full] [--dry-run]
   npx codex-workflows status [--user]              Show installation info
   npx codex-workflows uninstall [--user]           Remove unmodified managed files
   npx codex-workflows uninstall [--user] --dry-run Preview removal without applying
   npx codex-workflows --version                    Show version
   npx codex-workflows --help                       Show this help
+
+Profiles:
+  install defaults to full. update keeps the installed profile unless you switch.
+  --guidance-only   Install guidance skills without recipes or custom agents
+  --full            Switch back to all skills and agents on update
+  --dry-run         Preview an update or removal without applying it
 
 Scopes:
   default   Install into the current project
@@ -806,10 +823,10 @@ Scopes:
 `);
 }
 
-function run({ command, dryRun, installation }) {
+function run({ command, dryRun, installation, profile }) {
   switch (command) {
-    case "install": install(installation); break;
-    case "update": update(installation, dryRun); break;
+    case "install": install(installation, profile); break;
+    case "update": update(installation, dryRun, profile); break;
     case "status": status(installation); break;
     case "uninstall": uninstall(installation, dryRun); break;
     case "--version": case "-v": console.log(getVersion(installation.sourceDir)); break;

@@ -146,6 +146,16 @@ npx codex-workflows install --user
 
 Las skills se instalan en `$CODEX_HOME/skills/` y los agentes en `$CODEX_HOME/agents/`. Si `CODEX_HOME` no está definido, se usa `~/.codex`.
 
+### Instalar solo las skills fundamentales
+
+Para seguir con tu flujo de trabajo, instala solo [estas ocho skills](#orientaciones-incluidas). Ayudan a Codex a acotar los cambios y elegir qué probar. No se instalan flujos ni agentes personalizados.
+
+```bash
+npx codex-workflows install --guidance-only
+```
+
+Las actualizaciones respetan tu elección. Usa `npx codex-workflows update --guidance-only` para quedarte solo con las skills o `npx codex-workflows update --full` para volver a la instalación completa. Añade `--user` en instalaciones de usuario.
+
 ### Personalizar agentes
 
 Las definiciones de los agentes son archivos TOML normales. En una instalación de proyecto, edita los archivos de `.codex/agents/`; en una instalación de usuario, edita los de `$CODEX_HOME/agents/`. Puedes cambiar `model`, `sandbox_mode` o `developer_instructions`. Los archivos que edites se conservan durante las actualizaciones, como se explica a continuación.
@@ -239,18 +249,21 @@ No hace falta invocar un flujo para aprovechar estas skills. Codex también las 
 <details>
 <summary>Ver skills fundamentales</summary>
 
-| Skill | Qué aporta |
+| Skill (ambas instalaciones) | Qué aporta |
 |-------|------------|
 | `coding-rules` | Calidad de código, diseño de funciones, gestión de errores y refactorización |
 | `testing` | Elección de las pruebas que necesita un cambio, una sola demostración por comportamiento, selección de verificaciones observables, integridad de las pruebas y verificaciones exigidas por el repositorio |
 | `ai-development-guide` | Causa raíz respaldada por evidencia, análisis del impacto ajustado al alcance y control de calidad aplicable |
 | `reviewee-judgment` | Evaluación basada en pruebas antes de convertir observaciones de revisión en trabajo |
 | `documentation-criteria` | Reglas y plantillas para PRD, ADR, Design Doc y Work Plan |
-| `requirement-convergence` | Resultado, capas de requisitos, exclusiones decididas por el usuario y coste aproximado antes del diseño |
 | `implementation-approach` | MVP directo, ampliación justificada, recorte, división y frontera de verificación |
 | `integration-e2e-testing` | Selección y diseño de las pruebas de integración/E2E que demuestran el comportamiento aceptado donde se observa |
-| `external-resource-context` | Consulta acotada de una fuente externa necesaria para una decisión concreta |
 | `llm-friendly-context` | Contexto claro para los agentes que lo usarán después: prompts, traspasos, artefactos generados, Task Files y observaciones de revisión |
+
+| Skill (solo instalación completa) | Qué aporta |
+|-------|------------|
+| `requirement-convergence` | Resultado, capas de requisitos, exclusiones decididas por el usuario y coste aproximado antes del diseño |
+| `external-resource-context` | Consulta acotada de una fuente externa necesaria para una decisión concreta |
 | `subagent-delegation` | Delegar el trabajo a subagentes hasta que lo terminen, con consultas cuando haga falta una decisión |
 | `subagents-orchestration-guide` | Coordinación multiagente, gestión de flujos y ejecución autónoma guiada |
 

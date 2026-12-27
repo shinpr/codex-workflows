@@ -7,7 +7,7 @@ Review Scope: [repository responsibilities or expected files derived from the De
 
 ## Implementation Authorization
 
-The orchestrator records user authority here; review results stay in the reviewer response. Technical revisions retain existing authorization.
+Record the user's implementation authorization here. Keep review results in the reviewer response. Technical revisions retain existing authorization.
 
 - **Authorization**: [not yet granted, or the user's instruction and authorized scope]
 

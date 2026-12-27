@@ -39,7 +39,7 @@ The goal is stable downstream execution. The next agent should know the target a
 
 6. **Permit uncertainty explicitly**
    - State missing, contradictory, or unverifiable source material and its effect on the current action.
-   - Return unresolved decisions to the orchestrator with the evidence needed to resolve them; the orchestrator decides whether user input is necessary.
+   - Identify unresolved decisions, the evidence needed to resolve them, and which decisions require user input.
 
 7. **Keep constraints proportionate**
    - Add constraints that reduce ambiguity or preserve a real requirement.

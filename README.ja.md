@@ -146,6 +146,16 @@ npx codex-workflows install --user
 
 スキルは`$CODEX_HOME/skills/`、エージェントは`$CODEX_HOME/agents/`へインストールされます。`CODEX_HOME`が未設定の場合は`~/.codex`が使われます。
 
+### ガイダンスだけを使う
+
+今の開発手順を変えずに、Codexが修正範囲や必要なテストを判断するための[8つの基礎スキル](#同梱のガイダンス)だけを使えます。レシピやカスタムエージェントはインストールされません。
+
+```bash
+npx codex-workflows install --guidance-only
+```
+
+通常の更新では構成は変わりません。ガイダンスだけに切り替えるには`npx codex-workflows update --guidance-only`、フル版に戻すには`npx codex-workflows update --full`を実行します。ユーザー単位の場合は`--user`を付けてください。
+
 ### エージェントをカスタマイズする
 
 エージェント定義は通常のTOMLファイルです。プロジェクト単位でインストールした場合は`.codex/agents/`、ユーザー単位でインストールした場合は`$CODEX_HOME/agents/`のファイルを編集します。`model`、`sandbox_mode`、`developer_instructions`を変更できます。編集したファイルは、後述のとおりアップデート時にも保持されます。
@@ -239,18 +249,21 @@ PRD、ADR、UI Spec、Design Docは長期的に残すプロジェクト文書で
 <details>
 <summary>基礎スキルを表示</summary>
 
-| スキル | 提供するもの |
+| どちらにも含まれるスキル | 提供するもの |
 |-------|--------------|
 | `coding-rules` | コード品質、関数設計、エラー処理、リファクタリング |
 | `testing` | 変更に必要なテストの選定、振る舞いごとに1回だけの証明、観測可能な検証方法の選択、テストの完全性、リポジトリ所定の検証 |
 | `ai-development-guide` | 根拠に基づく原因分析、影響範囲の適切な評価、該当する品質保証 |
 | `reviewee-judgment` | レビュー指摘を修正作業に変える前の、根拠に基づく評価 |
 | `documentation-criteria` | 文書作成ルールとテンプレート（PRD、ADR、Design Doc、Work Plan） |
-| `requirement-convergence` | 設計前に行う成果・要件レイヤー・ユーザー指定の除外事項・概算コストの整理 |
 | `implementation-approach` | 直接的なMVP、根拠のある拡張、削減、分割、検証境界 |
 | `integration-e2e-testing` | 受け入れた振る舞いを、観測できる場所で証明する統合/E2Eテストを選び、設計する方法 |
-| `external-resource-context` | 現在の判断に必要な外部情報源を1つに絞って確認する方法 |
 | `llm-friendly-context` | 後続エージェントが迷わず使える、明確なプロンプト、引き継ぎ、生成物、Task File、レビュー指摘 |
+
+| フル版のみ | 提供するもの |
+|-------|--------------|
+| `requirement-convergence` | 設計前に行う成果・要件レイヤー・ユーザー指定の除外事項・概算コストの整理 |
+| `external-resource-context` | 現在の判断に必要な外部情報源を1つに絞って確認する方法 |
 | `subagent-delegation` | サブエージェントに作業を最後まで任せ、判断が必要なときに相談を受ける |
 | `subagents-orchestration-guide` | マルチエージェントの連携、ワークフローの進行、指針に沿った自律実行 |
 
