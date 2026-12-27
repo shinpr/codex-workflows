@@ -15,7 +15,7 @@ Ground the required outcome in the governing task or design sources and the user
 
 When an unverified premise could invalidate the approach, check it by the cheapest sufficient means before expanding dependent work. When results contradict that premise, reconsider the approach before patching its parts. Keep this reasoning in the current task; a small request needs no additional artifact.
 
-Phase passage permits progress; technical necessity remains a separate evidence-backed lifecycle decision. Reconsider and remove or supersede means recorded in a Design Doc, ADR, plan, AC, or test when the required outcome remains satisfied. Preserve user-required outcomes, explicit constraints, actual consumer contracts, and external-action authority. For authorized feature removal, check remaining consumers; the removed entry point and its now-unused backend create no preservation obligation. Coordinate affected source and consumer updates through the orchestrator; existing execution authority continues for outcome-preserving technical reductions.
+Phase passage permits progress; technical necessity remains a separate evidence-backed lifecycle decision. Reconsider and remove or supersede means recorded in a Design Doc, ADR, plan, AC, or test when the required outcome remains satisfied. Preserve user-required outcomes, explicit constraints, actual consumer contracts, and external-action authority. For authorized feature removal, check remaining consumers; the removed entry point and its now-unused backend create no preservation obligation. Coordinate affected source and consumer updates; existing execution authority continues for outcome-preserving technical reductions.
 
 Investigate, repair, refactor, and verify only as far as one of these requires:
 
@@ -58,7 +58,7 @@ For an observed bug or regression, inspect adjacent cases that share its support
 - Reuse or extend an existing element when it owns the same responsibility and represents the repository’s current pattern.
 - Keep similar local code separate when evidence shows their contracts or change reasons differ, or abstraction adds more contract surface than it removes.
 - Introduce shared state, public fields, modes, flags, fallbacks, abstractions, services, or dependencies only when current evidence requires them.
-- Resolve technical reductions within the authorized outcome and existing execution authority, updating affected design assumptions and proof. Return changes to user-required outcomes, explicit constraints, actual consumer obligations, or irreversible-action authority to the orchestrator for user approval.
+- Resolve technical reductions within the authorized outcome and existing execution authority, updating affected design assumptions and proof. Obtain user approval before changing user-required outcomes, explicit constraints, actual consumer obligations, or irreversible-action authority.
 
 ## Error and Fallback Safety
 

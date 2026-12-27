@@ -138,6 +138,135 @@ test("installs skills and agents into CODEX_HOME with --user", () => {
   assert.equal(Object.hasOwn(manifest.files, "skills/personal/SKILL.md"), false);
 });
 
+for (const scope of ["project", "user"]) {
+  test(`guidance-only installs, updates and removes just the eight skills (${scope})`, () => {
+    const cwd = makeTemporaryDirectory("codex-workflows-project");
+    const codexHome = makeTemporaryDirectory("codex-workflows-codex-home");
+    const user = scope === "user";
+    const target = user ? codexHome : cwd;
+    const skills = path.join(target, user ? "skills" : ".agents/skills");
+    const agents = path.join(target, user ? "agents" : ".codex/agents");
+    const run = (...args) => {
+      const result = runCli(user ? [...args, "--user"] : args, { cwd, codexHome });
+      assert.equal(result.status, 0, result.stderr);
+      return result.stdout;
+    };
+    const expectedSkills = [
+      "ai-development-guide", "coding-rules", "documentation-criteria",
+      "implementation-approach", "integration-e2e-testing", "llm-friendly-context",
+      "reviewee-judgment", "testing",
+    ];
+
+    run("install", "--guidance-only");
+    assert.deepEqual(fs.readdirSync(skills).sort(), expectedSkills);
+    assert.equal(fs.existsSync(agents), false);
+    for (const name of expectedSkills) {
+      assert.equal(fs.existsSync(path.join(skills, name, "SKILL.md")), true);
+      assert.equal(fs.existsSync(path.join(skills, name, "agents/openai.yaml")), true);
+    }
+    const reference = path.join(skills, "coding-rules/references/security-checks.md");
+    fs.unlinkSync(reference);
+    run("update");
+    assert.equal(fs.existsSync(reference), true);
+    assert.deepEqual(fs.readdirSync(skills).sort(), expectedSkills);
+    assert.equal(fs.existsSync(agents), false);
+    assert.match(run("status"), /Profile:\s+guidance-only/);
+
+    const personal = path.join(agents, "personal.toml");
+    fs.mkdirSync(agents, { recursive: true });
+    fs.writeFileSync(personal, "personal agent\n");
+    run("uninstall");
+    assert.equal(fs.existsSync(skills), false);
+    assert.equal(fs.readFileSync(personal, "utf8"), "personal agent\n");
+  });
+}
+
+test("switches a legacy full installation in both directions and preserves local edits", () => {
+  const cwd = makeTemporaryDirectory("codex-workflows-project");
+  const run = (...args) => {
+    const result = runCli(args, { cwd });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  const guide = ".agents/skills/testing/SKILL.md";
+  const agent = ".codex/agents/solver.toml";
+  const recipe = ".agents/skills/recipe-build/SKILL.md";
+  writeInstalledFixture({ cwd, version: "1.9.0", files: { [guide]: "guide", [agent]: "agent" } });
+  fs.writeFileSync(path.join(cwd, guide), "my guide");
+  fs.writeFileSync(path.join(cwd, agent), "my agent");
+  run("update");
+  assert.match(run("status"), /Profile:\s+full/);
+  assert.match(run("update", "--guidance-only", "--dry-run"), /recipe-build.*removed/);
+  assert.equal(fs.existsSync(path.join(cwd, recipe)), true);
+  assert.equal(fs.readFileSync(path.join(cwd, agent), "utf8"), "my agent");
+  assert.match(run("status"), /Profile:\s+full/);
+
+  run("update", "--guidance-only");
+  assert.equal(fs.existsSync(path.join(cwd, recipe)), false);
+  assert.equal(fs.existsSync(path.join(cwd, agent)), false);
+  const version = run("--version").trim();
+  const backup = path.join(cwd, ".codex-workflows-preserved", version, agent);
+  assert.equal(fs.readFileSync(backup, "utf8"), "my agent");
+  assert.equal(fs.readFileSync(path.join(cwd, guide), "utf8"), "my guide");
+  run("update", "--full");
+  assert.match(run("status"), /Profile:\s+full/);
+  assert.equal(fs.existsSync(path.join(cwd, recipe)), true);
+  assert.equal(fs.existsSync(path.join(cwd, agent)), true);
+  assert.equal(fs.readFileSync(path.join(cwd, guide), "utf8"), "my guide");
+});
+
+test("switching to guidance preserves files with no legacy install hashes", () => {
+  const cwd = makeTemporaryDirectory("codex-workflows-project");
+  const guide = ".agents/skills/testing/SKILL.md";
+  const agent = ".codex/agents/solver.toml";
+  const files = { [guide]: "local guide", [agent]: "local agent" };
+  const version = runCli(["--version"]).stdout.trim();
+  writeInstalledFixture({ cwd, version, files });
+  fs.writeFileSync(path.join(cwd, ".codex-workflows-manifest.json"),
+    JSON.stringify({ version, files: Object.keys(files) }));
+
+  const result = runCli(["update", "--guidance-only"], { cwd });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(fs.readFileSync(path.join(cwd, guide), "utf8"), "local guide");
+  const backup = path.join(cwd, ".codex-workflows-preserved", version, agent);
+  assert.equal(fs.readFileSync(backup, "utf8"), "local agent");
+});
+
+test("guidance-only ignores update history for unrelated skills and agents", () => {
+  const cwd = makeTemporaryDirectory("codex-workflows-project");
+  const guide = ".agents/skills/testing/SKILL.md";
+  const agent = ".codex/agents/old.toml";
+  const recipe = ".agents/skills/recipe-old/SKILL.md";
+  const { cliPath } = createPackageFixture({
+    version: "1.0.0", files: { [guide]: "guide" }, changes: [],
+  });
+  const install = runCli(["install", "--guidance-only"], { cwd, cliPath });
+  assert.equal(install.status, 0, install.stderr);
+  for (const file of [agent, recipe]) {
+    fs.mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+    fs.writeFileSync(path.join(cwd, file), "personal");
+  }
+  const next = createPackageFixture({
+    version: "2.0.0",
+    files: { [guide]: "updated" },
+    changes: [{ version: "2.0.0", operations: [
+      { type: "delete", path: agent },
+      { type: "move", from: recipe, to: ".agents/skills/recipe-new/SKILL.md" },
+    ] }],
+  });
+  const update = runCli(["update"], { cwd, cliPath: next.cliPath });
+  assert.equal(update.status, 0, update.stderr);
+  assert.equal(fs.readFileSync(path.join(cwd, guide), "utf8"), "updated");
+  assert.equal(fs.readFileSync(path.join(cwd, agent), "utf8"), "personal");
+  assert.equal(fs.readFileSync(path.join(cwd, recipe), "utf8"), "personal");
+});
+
+test("rejects conflicting update profiles", () => {
+  const result = runCli(["update", "--guidance-only", "--full"]);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /--guidance-only.*--full/);
+});
+
 test("uses ~/.codex when CODEX_HOME is not set", () => {
   const cwd = makeTemporaryDirectory("codex-workflows-project");
   const home = makeTemporaryDirectory("codex-workflows-home");

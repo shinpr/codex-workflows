@@ -146,6 +146,16 @@ npx codex-workflows install --user
 
 技能会安装到`$CODEX_HOME/skills/`，代理会安装到`$CODEX_HOME/agents/`。未设置`CODEX_HOME`时，默认使用`~/.codex`。
 
+### 只安装基础技能
+
+想沿用自己的开发流程，可以只安装[这8项基础技能](#内置指导原则)，让Codex帮你确定改动范围、挑选必要的测试。工作流和自定义代理不会一并安装。
+
+```bash
+npx codex-workflows install --guidance-only
+```
+
+更新时会保留你的选择。如果只想保留基础技能，运行`npx codex-workflows update --guidance-only`。要恢复完整安装，运行`npx codex-workflows update --full`。用户级安装请加上`--user`。
+
 ### 自定义代理
 
 代理定义都是普通的TOML文件。项目级安装请编辑`.codex/agents/`中的文件；用户级安装请编辑`$CODEX_HOME/agents/`中的文件。你可以修改`model`、`sandbox_mode`或`developer_instructions`。按照下文说明，更新程序会保留已编辑的文件。
@@ -239,18 +249,21 @@ PRD、ADR、UI Spec和Design Doc属于需要长期保存的项目文档，应当
 <details>
 <summary>查看基础技能</summary>
 
-| 技能 | 提供的能力 |
+| 两种安装方式都包含的技能 | 提供的能力 |
 |------|------------|
 | `coding-rules` | 代码质量、函数设计、错误处理、重构 |
 | `testing` | 改动所需测试的选择、每个行为只证明一次、可观测验证方式选择、测试完整性和仓库规定的检查 |
 | `ai-development-guide` | 基于证据的根因分析、合理的影响评估和适用的质量保证 |
 | `reviewee-judgment` | 在评审意见转化为修改工作前，先根据证据进行判断 |
 | `documentation-criteria` | 文档创建规则和模板（PRD、ADR、Design Doc、Work Plan） |
-| `requirement-convergence` | 在设计前明确目标、需求层次、用户决定的排除项和大致成本 |
 | `implementation-approach` | 直接MVP、有依据的扩展、删减、切分和验证边界 |
 | `integration-e2e-testing` | 选择和设计在可观测之处证明已接受行为的集成/E2E测试 |
-| `external-resource-context` | 针对当前决策，只查找并确认所需的一项外部依据 |
 | `llm-friendly-context` | 供后续代理使用的清晰提示、交接内容、生成文档、Task File和评审意见 |
+
+| 仅完整安装包含的技能 | 提供的能力 |
+|------|------------|
+| `requirement-convergence` | 在设计前明确目标、需求层次、用户决定的排除项和大致成本 |
+| `external-resource-context` | 针对当前决策，只查找并确认所需的一项外部依据 |
 | `subagent-delegation` | 让子代理完成分配的工作，在需要决策时发起讨论 |
 | `subagents-orchestration-guide` | 多代理协调、工作流推进和按既定指引自主执行 |
 
