@@ -8,6 +8,7 @@ const path = require("path");
 const MANIFEST_FILE = ".codex-workflows-manifest.json";
 const UPDATE_HISTORY_FILE = "bin/update-history.json";
 const PRESERVED_DIRECTORY = ".codex-workflows-preserved";
+const SKILLS_SOURCE = ".agents/skills";
 const GUIDANCE_SKILLS = [
   "ai-development-guide",
   "coding-rules",
@@ -23,7 +24,7 @@ const PROJECT_COPY_MAPPINGS = [
   { source: ".codex", destination: ".codex" },
 ];
 const USER_COPY_MAPPINGS = [
-  { source: ".agents/skills", destination: "skills" },
+  { source: SKILLS_SOURCE, destination: "skills" },
   { source: ".codex/agents", destination: "agents" },
 ];
 const COMMAND_OPTIONS = {
@@ -93,9 +94,9 @@ function copyMappingsFor(installation, profile) {
   if (profile !== "guidance-only") {
     throw new CliError(`Unknown installation profile: ${profile}`, 2);
   }
-  const skillsDir = installation.scope === "user" ? "skills" : ".agents/skills";
+  const skillsDir = resolveSourcePath(installation, SKILLS_SOURCE).manifestPath;
   return GUIDANCE_SKILLS.map(name => ({
-    source: path.join(".agents/skills", name),
+    source: path.join(SKILLS_SOURCE, name),
     destination: path.join(skillsDir, name),
   }));
 }
@@ -333,7 +334,7 @@ function install(installation, profile = "full") {
   console.log(`\nDone. ${totalCopied} files installed.`);
 }
 
-function resolveHistoryPath(installation, sourcePath, mappings = installation.roots) {
+function resolveSourcePath(installation, sourcePath, mappings = installation.roots) {
   for (const mapping of mappings) {
     const mappingSource = mapping.source.split(path.sep).join("/");
     if (sourcePath !== mappingSource && !sourcePath.startsWith(`${mappingSource}/`)) {
@@ -437,24 +438,19 @@ function addUntrackedRetirementAction({ actions, installation, manifestPath, ver
 }
 
 function planUpdate({
-  installation, installedHashes, version, files, changes, copyMappings, installedProfile, profile,
+  installation, state, version, files, changes, copyMappings, historyMappings,
 }) {
   const actions = [];
-  const state = readInstalledState(installation, installedHashes, installedProfile !== profile);
   const vacatedPaths = new Set();
 
-  // Only apply legacy cleanup to untracked paths covered by both profiles.
-  const historyMappings = installedProfile === "full"
-    ? copyMappings
-    : copyMappingsFor(installation, installedProfile);
   for (const change of changes) {
     for (const operation of change.operations) {
       const sourcePath = operation.type === "delete" ? operation.path : operation.from;
-      const source = resolveHistoryPath(installation, sourcePath);
+      const source = resolveSourcePath(installation, sourcePath);
       if (!source) continue;
       const entry = state.get(source.manifestPath);
       if (!entry) {
-        if (!resolveHistoryPath(installation, sourcePath, historyMappings)) continue;
+        if (!resolveSourcePath(installation, sourcePath, historyMappings)) continue;
         addUntrackedRetirementAction({
           actions,
           installation,
@@ -467,7 +463,7 @@ function planUpdate({
 
       // A move out of the selected profile retires the old file.
       const destination = operation.type === "move"
-        ? resolveHistoryPath(installation, operation.to, copyMappings)
+        ? resolveSourcePath(installation, operation.to, copyMappings)
         : null;
       if (!destination) {
         addRetirementAction({
@@ -690,6 +686,10 @@ function update(installation, dryRun, requestedProfile) {
   const installedProfile = manifest.profile ?? "full";
   const profile = requestedProfile ?? installedProfile;
   const copyMappings = copyMappingsFor(installation, profile);
+  // Only apply legacy cleanup to untracked paths covered by both profiles.
+  const historyMappings = installedProfile === "full"
+    ? copyMappings
+    : copyMappingsFor(installation, installedProfile);
   const installedHashes = Array.isArray(manifest.files)
     ? Object.fromEntries(manifest.files.map(file => [file, null]))
     : manifest.files;
@@ -699,8 +699,9 @@ function update(installation, dryRun, requestedProfile) {
 
   const files = collectManagedFiles(installation, copyMappings);
   const changes = readUpdateHistory(installation.sourceDir, manifest.version, version);
+  const state = readInstalledState(installation, installedHashes, installedProfile !== profile);
   const actions = planUpdate({
-    installation, installedHashes, version, files, changes, copyMappings, installedProfile, profile,
+    installation, state, version, files, changes, copyMappings, historyMappings,
   });
   const counts = executeUpdateActions(actions, dryRun, installation, files);
 
