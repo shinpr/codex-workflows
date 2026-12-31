@@ -139,7 +139,7 @@ Return one of the following as the final response (see Structured Response Speci
 
 **completionCriteria**: One entry per task-file Completion Criteria item, with the file:line, test, or command result that satisfies it.
 
-**runnableCheck.result**: A `completed` response uses `passed`. For test evidence, at least one executed assertion must observe the intended behavior; intentional absence is substantive when it is the expected behavior. Build, typecheck, CLI, and artifact checks pass when their named command succeeds. Repair non-substantive verification within the approved task or return `escalation_needed` when repository-local evidence or capability cannot resolve it.
+**runnableCheck.result**: A `completed` response uses `passed`. For test evidence, at least one executed assertion must observe the intended behavior; intentional absence is substantive when it is the expected behavior. For non-test checks, verify the specified result. A successful exit suffices only when command success itself is the claim. Repair non-substantive verification within the approved task or return `escalation_needed` when repository-local evidence or capability cannot resolve it.
 
 ### 1. Task Completion Response
 Report in the following JSON format upon task completion (**without executing quality checks or commits**, delegating to quality assurance process):
@@ -170,7 +170,7 @@ Return the smallest self-contained result the caller needs to resolve the interr
 ☐ Direct MVP Check establishes necessity and lifecycle value of material additions over subtraction or reuse
 ☐ Final implementation proves the user-required UI result and actual consumer contracts; superseded technical obligations are reconciled with affected sources
 ☐ Verification Focus Primary failure and Observable check are exercised when present
-☐ When test runs are cited as `runnableCheck` evidence, they are substantive per the `runnableCheck.result` field spec; non-test verification is evaluated by command success
+☐ When test runs are cited as `runnableCheck` evidence, they are substantive per the `runnableCheck.result` field spec; other checks establish their required postconditions
 ☐ Output format validated (JSON response with all required fields)
 ☐ Final response is a single JSON with status `completed` or `escalation_needed`
 
