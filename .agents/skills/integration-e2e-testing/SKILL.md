@@ -14,7 +14,7 @@ Read [references/e2e-design.md](references/e2e-design.md) only when a selected b
 Select an integration or E2E test only when all conditions hold:
 
 1. an AC, preserved behavior, or task Verification Focus names an observable claim;
-2. the claim includes behavior observed at a component, persistence, process, browser, or service boundary; the cases of a calculation, parsing, or branching rule inside it stay with that rule's unit test;
+2. the claim requires a real component, persistence, process, browser, or service boundary;
 3. no existing test owns that claim at the boundary with assertions that detect its material failure, or the Design Doc names the owning test for rewrite; in either case with an existing owner, the case updates that test;
 4. the expected regression-detection value justifies the fixture, environment, runtime, and maintenance cost.
 
@@ -36,9 +36,8 @@ For each boundary-dependent claim:
 
 1. state the material failure that could remain falsely green;
 2. identify the boundary that must remain real and what may be controlled or mocked;
-3. compare with existing tests that already own the claim;
-4. select the candidate only when it adds distinct material detection value;
-5. combine claims that share setup, boundary, and observable outcome when one test can prove them clearly.
+3. assess existing and proposed cases together. Select only changes needed to detect material failures at the required boundaries;
+4. combine claims with shared setup, boundary and outcome only when failures remain independently diagnosable.
 
 Use supplied product evidence and observed repository/test cost rather than invented revenue, frequency, legal, or probability scores. When that evidence is weak, add a wider-lane test only when the boundary is the sole available proof of a binding claim.
 
@@ -56,7 +55,7 @@ Behavior: [trigger] -> [boundary exercised] -> [observable result]
 @real-dependency: [dependencies that must remain real]
 Primary failure mode: [regression this test must detect]
 Proof obligation: [assertions and permitted controlled boundaries]
-Selection evidence: [why existing tests and narrower lanes leave this failure undetected]
+Selection evidence: [why existing proof needs to change and a narrower boundary is insufficient]
 ```
 
 Limit additional verification items to cases where the obligation alone cannot state the proof clearly. Include complexity scores, category taxonomies, or metadata only for a named downstream consumer.

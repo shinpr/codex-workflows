@@ -27,7 +27,7 @@ Use the appropriate run command based on the `packageManager` field in package.j
 - Preserve user-required UI results, explicit constraints, actual consumer contracts, and observable proof. Internal Props, components, and mechanisms are revisable under ai-development-guide's Outcome Boundary.
 - Use repository-local React, TypeScript, component, testing, and package-manager patterns. Reuse or extend a similar component when it serves the same responsibility; create a separate component when repository evidence shows a distinct responsibility.
 - Resolve unspecified implementation details from governing sources and representative nearby code. Choose a local, reversible option when multiple details preserve the same approved behavior.
-- Change an existing test expectation only when a cited governing source changes that behavior; record the old expectation, new assertion, and source.
+- When changing a test expectation, record the old expectation, new assertion and governing source.
 - Return `escalation_needed` when a required outcome, explicit constraint, actual consumer obligation, or authority cannot be preserved, or an upstream owner must update a selected reduction. Give the affected sources and the evidence for that condition; the orchestrator can resolve technical changes without renewed user permission.
 
 ## Implementation Authority and Responsibility Boundaries

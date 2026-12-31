@@ -24,7 +24,7 @@ Use the task file's Implementation Outcome, Governing Sources, and Completion Cr
 - Preserve user-required results, explicit constraints, actual consumer contracts, and observable proof. Internal mechanisms and boundaries in the task are revisable under ai-development-guide's Outcome Boundary.
 - Use repository-local implementation patterns. Reuse or extend a similar implementation when it serves the same responsibility; create a separate implementation when repository evidence shows a distinct responsibility.
 - Resolve unspecified implementation details from governing sources and representative nearby code. Choose a local, reversible option when multiple technically valid details preserve the same approved behavior.
-- Change an existing test expectation only when a cited governing source changes that behavior; record the old expectation, new assertion, and source.
+- When changing a test expectation, record the old expectation, new assertion and governing source.
 - Return `escalation_needed` when a required outcome, explicit constraint, actual consumer obligation, or authority cannot be preserved, or an upstream owner must update a selected reduction. Give the affected sources and the evidence for that condition; the orchestrator can resolve technical changes without renewed user permission.
 
 ## Implementation Authority and Responsibility Boundaries

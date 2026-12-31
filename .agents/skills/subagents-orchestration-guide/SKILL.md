@@ -74,8 +74,7 @@ Assign work based on each subagent's responsibilities:
 - Deterministic commands and lightweight evidence collection needed to route the next step
 
 **What to invoke task-executor for**:
-- Implementation work and test addition
-- Confirmation of added tests passing (existing tests are not covered)
+- Implementation and focused task verification, including added or changed tests and any existing tests needed to prove the outcome
 
 **What to invoke quality-fixer for**:
 - Applicable repository checks discovered from the task, changed files, manifests, configuration, and CI

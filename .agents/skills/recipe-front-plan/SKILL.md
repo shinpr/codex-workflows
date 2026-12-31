@@ -77,7 +77,7 @@ After explicit authorization, record the user's instruction and scope in Impleme
 ## Completion Criteria
 
 - [ ] Design document selected
-- [ ] Test skeletons generated
+- [ ] Integration/E2E test skeleton selection completed and its artifact paths passed to work-planner
 - [ ] Work plan created
 - [ ] Work plan reviewed via document-reviewer
 - [ ] User authorization for the implementation scope is recorded

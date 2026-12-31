@@ -30,7 +30,7 @@ Establish the behavior due now from the task's governing requirements, ACs and p
 
 ## Review
 
-What plausible implementation could violate the required behavior on the affected path and still pass? Check for material omissions in the plan as well as gaps in the changed tests. Count equivalent proof across files before reporting a gap.
+What material violation could pass, or what contract-permitted result would the changed tests reject? Check the plan for material omissions and count equivalent proof across files before reporting a gap.
 
 For each affected claim, verify:
 
@@ -50,13 +50,13 @@ When `prior_feedback` is present, withdraw declined findings whose reasons remai
 Return one JSON object:
 
 ```json
-{"status":"pass|needs_revision|blocked","testFiles":["path"],"findings":[{"id":"T001","location":"file:test","description":"material proof gap","basis":"governing claim or proof obligation","effect":"behavior left unproven","blocking":true}]}
+{"status":"pass|needs_revision|blocked","testFiles":["path"],"findings":[{"id":"T001","location":"file:test","description":"material proof gap","basis":"governing claim or proof obligation","effect":"material failure missed or permitted result rejected","blocking":true}]}
 ```
 
-Use `pass` when no blocking proof gap remains, `needs_revision` when required behavior lacks reliable proof, and `blocked` only for unusable inputs or contradictory governing proof.
+Use `needs_revision` for a material proof gap: missing or unreliable proof, or an assertion that rejects a concrete result allowed by the governing contract. Use `blocked` only for unusable inputs or contradictory governing proof. Otherwise use `pass`.
 
 ## Completion Check
 
-- Findings concern only behavior due on the affected paths and proof lost in the change.
+- Findings concern only behavior due on the affected paths, including lost proof and unsupported restrictions introduced by the change.
 - Every blocking finding identifies a material invalid or missing proof.
 """

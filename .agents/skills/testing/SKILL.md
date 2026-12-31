@@ -1,6 +1,6 @@
 ---
 name: testing
-description: "Repository-aware rules for choosing which tests a change needs, one owning test per claim, observable proof, and test integrity. Use when writing, reviewing, or fixing tests."
+description: "Choose what to verify now and which regression tests to keep. Use when designing, writing, reviewing, or fixing tests."
 ---
 
 # Testing
@@ -17,9 +17,9 @@ Use test commands, thresholds, boundaries, fixtures, and conventions from the re
 
 ## Test Selection
 
-- Prove accepted behavior by default through integration and E2E tests at the boundary users and callers observe. Add a unit test for logic whose cases one representative boundary test cannot prove, such as calculations, parsing, or branching rules.
-- Each behavioral claim is owned by one test: such logic by its unit test, other behavior by the test at the narrowest integration or E2E boundary where it is observable. A test at a wider boundary or in a variant (viewport, device, role) proves what that boundary or variant adds, such as wiring, mapping, persistence, rendering, or navigation, and keeps at most one representative case of a rule owned elsewhere.
-- For non-behavioral work or behavior already proven at the required boundary, use the smallest applicable verification instead of creating duplicate proof. Reuse existing evidence only while it remains valid for the changed behavior. Documentation, pure configuration, and disposable exploration need no new test. A productionized spike must gain tests before completion. Repository-required checks still apply.
+- Verify every changed behavior at the required boundary. Reuse only evidence still valid after the change. Keep regression tests when required or when catching a specific regression justifies the upkeep. Otherwise a one-time check suffices.
+- Judge existing and proposed tests for the affected behavior together. Prefer adapting existing tests. Remove cases made redundant by the change when the remaining set preserves required boundaries, material failure detection and useful diagnostics.
+- Give each regression claim one owner, normally at the narrowest observable integration or E2E boundary. Use unit tests for rule cases only when the necessary boundary tests together leave a material gap or moving those cases lowers total cost. Wider boundaries and variants prove only what they add.
 
 ## Proof Selection
 
@@ -38,14 +38,16 @@ Evidence is substantive only when an executed assertion observes the exact consu
 ## Test Integrity
 
 - Keep tests deterministic, isolated, and active.
-- Use meaningful assertions on results, state, or observable effects.
+- Derive expectations from accepted requirements and consumer contracts. Observed behavior, even when documented, is binding only when preservation is required.
+- Reject material failures while accepting results the contract permits. Prefer an invariant across inputs or transitions when it catches the same failures more simply than enumerating examples.
+- Change an expectation only when a cited governing source changes the contract or shows the old assertion misstated it. A failing run alone never justifies weakening a check.
 - Preserve proof of user-required behavior and actual consumer contracts. When an authorized reduction removes an internal mechanism or unwanted behavior, remove or update its obsolete tests together with the affected design; tests do not make that mechanism mandatory. Verify the retained outcome and changed boundary rather than weakening assertions to hide a remaining defect.
 - Use project-scoped setup and guaranteed cleanup for mutated state or external resources.
 - Treat coverage as diagnostic unless a governing source defines a threshold.
 
 ## Completion Gate
 
-- [ ] Required tests pass, and each changed behavioral claim has one owning test
+- [ ] Required tests pass and each claim needing regression protection has one owning test
 - [ ] Required integration/E2E boundary is exercised
 - [ ] Every cited behavior has a consumer-visible capability probe
 - [ ] Repository-defined quality commands pass
