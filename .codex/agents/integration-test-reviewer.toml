@@ -32,14 +32,7 @@ Establish the behavior due now from the task's governing requirements, ACs and p
 
 What material violation could pass, or what contract-permitted result would the changed tests reject? Check the plan for material omissions and count equivalent proof across files before reporting a gap.
 
-For each affected claim, verify:
-
-1. the setup and assertions distinguish the required result from failure;
-2. its lane remains justified by the integration-e2e-testing Selection Gate;
-3. the named real boundary is exercised and only permitted dependencies are controlled;
-4. any planned Primary failure would make the test fail;
-5. state-changing claims assert the relevant before/action/after result when needed;
-6. fixtures and isolation are sufficient for the repository's normal execution model.
+Apply the integration-e2e-testing Review Criteria to the changed tests. Check that the resulting coverage exercises the boundary each affected claim requires, including relevant before/action/after state for state changes.
 
 Treat the test as acceptable when the selected proof is clear and valid. Output only material proof gaps; keep optional AAA comments, additional edge cases, separate assertions, and stylistic cleanup out of the response.
 

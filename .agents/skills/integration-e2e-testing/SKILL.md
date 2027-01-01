@@ -11,14 +11,11 @@ Read [references/e2e-design.md](references/e2e-design.md) only when a selected b
 
 ## Selection Gate
 
-Select an integration or E2E test only when all conditions hold:
+For each observable claim in the request, acceptance criteria, preserved contracts or task Verification Focus, select an integration/E2E lane only if the claim requires a real component, persistence, process, browser or service boundary.
 
-1. an AC, preserved behavior, or task Verification Focus names an observable claim;
-2. the claim requires a real component, persistence, process, browser, or service boundary;
-3. no existing test owns that claim at the boundary with assertions that detect its material failure, or the Design Doc names the owning test for rewrite; in either case with an existing owner, the case updates that test;
-4. the expected regression-detection value justifies the fixture, environment, runtime, and maintenance cost.
+Judge the existing setup and assertions together at that boundary. Select corrections to assertions that reject permitted results, even if they catch every material failure. Fill gaps in failure detection when regression coverage is required or the specific risk justifies the fixture, environment, runtime and maintenance cost. Otherwise leave the check to task verification.
 
-When any condition fails, leave the claim to its existing owning test or task verification. An empty integration/E2E selection is a successful result and needs no absence artifact.
+Use actual product and repository evidence. Adapt the owning test rather than adding a parallel case. If no case needs work, generate nothing.
 
 ## Lanes
 
@@ -30,20 +27,11 @@ When any condition fails, leave the claim to its existing owning test or task ve
 
 Prefer the lowest-cost lane that proves the named claim. Real external production services are outside these lanes; verify their repository-owned contract instead.
 
-## Candidate Selection
-
-For each boundary-dependent claim:
-
-1. state the material failure that could remain falsely green;
-2. identify the boundary that must remain real and what may be controlled or mocked;
-3. assess existing and proposed cases together. Select only changes needed to detect material failures at the required boundaries;
-4. combine claims with shared setup, boundary and outcome only when failures remain independently diagnosable.
-
-Use supplied product evidence and observed repository/test cost rather than invented revenue, frequency, legal, or probability scores. When that evidence is weak, add a wider-lane test only when the boundary is the sole available proof of a binding claim.
+Combine claims with shared setup, boundary and outcome only when failures remain independently diagnosable.
 
 ## Skeleton Contract
 
-A generated skeleton is a non-runnable design artifact containing comments only until its implementation task makes it executable. Adapt comment syntax and filename conventions to the repository.
+Add only planning comments in the file where the case will run. Identify the existing case for adaptations. Preserve executable tests and follow repository conventions.
 
 Each selected case records:
 
@@ -64,8 +52,8 @@ Limit additional verification items to cases where the obligation alone cannot s
 
 A changed test passes review when it:
 
-- exercises the selected real boundary rather than a substitute path;
-- contains substantive assertions for the named observable result and primary failure;
+- exercises the real boundary the claim requires;
+- asserts the observable result and detects the named failure without ruling out permitted results;
 - controls only dependencies permitted by the proof obligation;
 - is deterministic and isolated enough for the repository's normal execution model.
 
@@ -73,7 +61,5 @@ AAA comments, naming style, extra assertions, and generic readability improvemen
 
 ## Completion Check
 
-- Every selected case passed the Selection Gate.
-- The selected lane is the lowest-cost boundary that proves the claim.
-- Each claim that passed the Selection Gate is owned by exactly one selected case, and the set may be empty.
+- The resulting suite covers each required regression at its required boundary without duplicating proof.
 - Each skeleton carries enough proof information for implementation and review without copying the Design Doc.
