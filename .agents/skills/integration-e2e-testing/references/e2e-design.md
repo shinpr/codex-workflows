@@ -12,13 +12,11 @@ Map the selected claim to the smallest UI journey that exercises its required br
 | UI Spec flow or interaction | Entry, action, and visible states needed by that result |
 | Existing browser tests and harness | Repository setup, fixture, locator, and cleanup conventions |
 
-Select a screen transition, UI state, responsive row, or accessibility row as an E2E candidate only when the binding claim cannot be observed at a narrower integration boundary.
-
 ## Lane
 
 - Use `fixture-e2e` when the real browser/UI is the boundary and controlled backend or fixture state is sufficient.
 - Use `service-integration-e2e` only when the selected claim depends on real local cross-service behavior such as persistence, event delivery, or transaction consistency.
-- Use RTL or integration instead when navigation and browser behavior are not material to the claim.
+- Use RTL or integration instead when the claim can be proved there and a browser check is not required.
 
 ## Journey Record
 

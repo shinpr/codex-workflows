@@ -4,7 +4,7 @@
 
 ### Test Ownership in UI Code
 
-Logic that needs its own unit tests usually lives in shared components, custom hooks, utilities, and business rules reused across features. Screen behavior is owned by the narrowest test that renders the real composition. Numeric thresholds come from the project's CI, task file, work plan, or Design Doc.
+Screen behavior is owned by the narrowest test that renders the real composition. Numeric thresholds come from the project's CI, task file, work plan, or Design Doc.
 
 ### Test Level and Boundary Rules
 
@@ -23,7 +23,7 @@ Logic that needs its own unit tests usually lives in shared components, custom h
 - When a supported transition can break a required state guarantee, exercise that transition at the narrowest boundary that exposes the failure and verify the user-visible outcome
 - Verify rendered output, user interactions, accessibility behavior, and error states
 - Use semantic queries that reflect how users and assistive technologies find the element
-- Assert literal expected outputs and state transitions rather than deriving expectations from the same mock or implementation path
+- Assert required UI results and transitions independently of the mock or implementation under test. Match exact text when the contract fixes it.
 - Exercise behavior through the public component or hook boundary; internal state, private call order, and CSS class names are not proof targets
 
 ## E2E Tests (Playwright)
